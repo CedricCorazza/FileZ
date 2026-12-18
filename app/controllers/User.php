@@ -50,7 +50,6 @@ class App_Controller_User extends Fz_Controller {
     public function postnewAction () {
         // TODO prevent CSRF
 
-        echo fz_config_get ('app', 'user_quota');die;
         $this->secure ('admin');
         $user = new App_Model_User ();
         $user->setUsername  ($_POST ['username']);

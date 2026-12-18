@@ -44,15 +44,15 @@ function fz_php_error_handler ($errno, $errstr, $errfile, $errline) {
         E_USER_ERROR         => 'User Error',
         E_USER_WARNING       => 'User Warning',
         E_USER_NOTICE        => 'User Notice',
-        E_STRICT             => 'Runtime Notice',
         E_RECOVERABLE_ERROR  => 'Catchable Fatal Error'
     );
 
-    fz_log ("Error ($errortype[$errno]) $errstr in $errfile:$errline", FZ_LOG_ERROR);
+    $errtype = isset ($errortype[$errno]) ? $errortype[$errno] : 'Unknown error level';
+    fz_log ("Error ($errtype) $errstr in $errfile:$errline", FZ_LOG_ERROR);
     return error_handler_dispatcher ($errno, $errstr, $errfile, $errline);
 }
 
-function fz_exception_handler (Exception $e) {
+function fz_exception_handler (Throwable $e) {
     fz_log ($e, FZ_LOG_ERROR);
     return error_handler_dispatcher (SERVER_ERROR, $e->getMessage(), $e->getFile(), $e->getLine());
 }

@@ -61,7 +61,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      * @return Zend_Date
      */
     public function getAvailableUntil () {
-        return new Zend_Date ($this->available_until, Zend_Date::ISO_8601);
+        return new Zend_Date ($this->available_until, 'yyyy-MM-dd HH:mm:ss');
     }
 
     /**
@@ -69,7 +69,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      * @return Zend_Date
      */
     public function getAvailableFrom () {
-        return new Zend_Date ($this->available_from, Zend_Date::ISO_8601);
+        return new Zend_Date ($this->available_from, 'yyyy-MM-dd HH:mm:ss');
     }
 
     /**
@@ -77,7 +77,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      * @return Zend_Date
      */
     public function getCreatedAt () {
-        return new Zend_Date ($this->created_at, Zend_Date::ISO_8601);
+        return new Zend_Date ($this->created_at, 'yyyy-MM-dd HH:mm:ss');
     }
 
     /**
@@ -88,7 +88,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      */
     public function setAvailableUntil ($date) {
         $this->available_until = $date instanceof Zend_Date ?
-            $date->get (Zend_Date::ISO_8601) : $date;
+            $date->toString ('yyyy-MM-dd HH:mm:ss') : $date;
     }
 
     /**
@@ -99,7 +99,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      */
     public function setAvailableFrom ($date) {
         $this->available_from = $date instanceof Zend_Date ?
-            $date->get (Zend_Date::ISO_8601) : $date;
+            $date->toString ('yyyy-MM-dd HH:mm:ss') : $date;
     }
 
     /**
@@ -110,7 +110,7 @@ class App_Model_File extends Fz_Db_Table_Row_Abstract {
      */
     public function setCreatedAt ($date) {
         $this->created_at = $date instanceof Zend_Date ?
-            $date->get (Zend_Date::ISO_8601) : $date;
+            $date->toString ('yyyy-MM-dd HH:mm:ss') : $date;
     }
 
     /**

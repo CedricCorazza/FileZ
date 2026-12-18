@@ -72,7 +72,7 @@ function __p($sing, $plur, $nb) {
 function __r($msg, array $subtitutions) {
     $msg = __($msg);
     foreach ($subtitutions as $key => $value)
-        $msg = str_replace ("%$key%", $value, $msg);
+        $msg = str_replace ("%$key%", ($value === null ? '' : $value), $msg);
     return $msg;
 }
 

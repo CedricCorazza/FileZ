@@ -255,6 +255,7 @@ class Zend_Locale
      *
      * @return string
      */
+    #[\ReturnTypeWillChange]
     public function serialize()
     {
         return serialize($this);

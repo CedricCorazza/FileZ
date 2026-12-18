@@ -53,7 +53,7 @@ abstract class Fz_Db_Table_Row_Abstract {
 
         $var = substr ($method, 3);
         $var[0] = strtolower ($var[0]);
-        $func = create_function ('$c', 'return "_" . strtolower ($c[1]);');
+        $func = function ($c) { return "_" . strtolower ($c[1]); };
         $var = preg_replace_callback ('/([A-Z])/', $func, $var);
 
         if (substr ($method, 0, 3) == 'get') {
@@ -226,8 +226,12 @@ abstract class Fz_Db_Table_Row_Abstract {
      * @return PDO_Statement
      */
     private function bindUpdatedColumnsValues ($stmt) {
-        foreach ($this->getUpdatedColumns () as $column)
-            $stmt->bindValue (':'.$column, $this->_data[$column]);
+        foreach ($this->getUpdatedColumns () as $column) {
+            $value = $this->_data[$column];
+            // Booleans must be bound as integers to comply with the strict
+            // SQL mode enabled by default in MariaDB >= 10.2
+            $stmt->bindValue (':'.$column, is_bool ($value) ? (int) $value : $value);
+        }
 
         return $stmt;
     }

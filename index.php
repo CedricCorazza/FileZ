@@ -44,7 +44,7 @@
  * 
  */
 
-define ('FZ_VERSION', '2.1.0-3');
+define ('FZ_VERSION', '2.1.0-4');
 
 /**
  * Loading Zend for i18n classes and autoloader
@@ -131,7 +131,7 @@ function before () {
             $db = new PDO (fz_config_get ('db', 'dsn'), fz_config_get ('db', 'user'),
                                                   fz_config_get ('db', 'password'));
             $db->setAttribute (PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $db->exec ('SET NAMES \'utf8\'');
+            $db->exec ('SET NAMES \'utf8mb4\'');
             option ('db_conn', $db);
         } catch (Exception $e) {
             halt (SERVER_ERROR, 'Can\'t connect to the database');
