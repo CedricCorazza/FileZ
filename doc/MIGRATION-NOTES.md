@@ -1,7 +1,8 @@
 # Migration FileZ 2.1.0-3 → PHP 8.4 / MariaDB 11.8
 
 Ce document décrit la migration de FileZ depuis PHP 5.6 / MySQL 5.5 vers
-PHP 8.4 / MariaDB 11.8, telle qu'implémentée dans la branche `php84-mariadb`.
+PHP 8.4 / MariaDB 11.8, telle qu'implémentée dans la branche
+`php84-mariadb-21` (basée sur le sommet de la branche `2.1` upstream).
 
 ## 1. Prérequis serveur
 
@@ -13,14 +14,44 @@ PHP 8.4 / MariaDB 11.8, telle qu'implémentée dans la branche `php84-mariadb`.
 
 ## 2. Mise à jour du code
 
+### Avec git
+
 ```bash
-git fetch origin
-git checkout php84-mariadb
+git remote add fork https://github.com/CedricCorazza/FileZ.git
+git fetch fork
+git checkout -b php84-mariadb-21 fork/php84-mariadb-21
 ```
 
-Ou en appliquant le diff de la PR #1 sur votre copie de l'ancien code :
-`git apply filez-php84-mariadb.diff` (diff complet disponible sur
-`https://github.com/CedricCorazza/FileZ/pull/1.diff`).
+### Sans git (copie de production issue d'une archive tar.gz)
+
+Le patch à utiliser dépend de la version affichée par votre copie :
+
+```bash
+grep FZ_VERSION index.php
+```
+
+- **`2.1.0-3`** (dernier commit upstream avec cette version : `66b15b7`) :
+  utiliser le patch recalé sur cette base exacte, qui apporte à la fois les
+  évolutions upstream de la branche `2.1` postérieures à votre version
+  (traceur antivirus, fonction live, affichage de l'espace disque, envoi du
+  fichier par mail, taille max d'upload) **et** la migration PHP 8.4 :
+  `https://github.com/CedricCorazza/FileZ/raw/php84-mariadb-21-patchfile-2103/filez-php84-mariadb-from-2.1.0-3.patch`
+- **`2.1.0-4`** (code déjà au sommet de la branche `2.1`) : utiliser le
+  patch basé sur le sommet de `2.1` :
+  `https://github.com/CedricCorazza/FileZ/raw/php84-mariadb-21-patchfile/filez-php84-mariadb-21.patch`
+
+Application (les deux patchs sont au format `diff -ruN`, compatibles avec
+`patch` même ancien ; le fichier `doc/MIGRATION-NOTES.md` est créé par le
+patch) :
+
+```bash
+cd /chemin/vers/filez
+patch --dry-run -p1 < filez-php84-mariadb-from-2.1.0-3.patch
+patch -p1 < filez-php84-mariadb-from-2.1.0-3.patch
+```
+
+Le patch ne touche pas à `config/filez.ini` : conserver votre configuration
+existante.
 
 ## 3. Migration de la base de données
 
