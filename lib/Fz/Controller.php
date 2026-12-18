@@ -46,7 +46,10 @@ class Fz_Controller {
         $auth = $this->getAuthHandler ();
         $factory = $this->getUserFactory ();
         if (self::$_user === null && $auth->isSecured ()) {
-            self::$_user = Fz_Db::getTable('User')->findByUsername ($auth->getUserId ());
+            if ($factory->isInternal ())
+                self::$_user = Fz_Db::getTable('User')->findById ($auth->getUserId ());
+            else
+                self::$_user = Fz_Db::getTable('User')->findByUsername ($auth->getUserId ());
             if (! $factory->isInternal ()) {
                 if (self::$_user === null)
                     self::$_user = new App_Model_User ();

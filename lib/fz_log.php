@@ -26,7 +26,7 @@ function fz_log ($message, $type = null, $vars = null) {
         $message .= var_export ($vars, true)."\n";
 
     $message = str_replace("\n", "\n   ", $message);
-    $message = '['.strftime ('%F %T').'] '
+    $message = '['.date ('Y-m-d H:i:s').'] '
             .str_pad ('['.$_SERVER["REMOTE_ADDR"].']', 18)
             .$message."\n";
 

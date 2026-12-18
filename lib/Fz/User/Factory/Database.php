@@ -53,6 +53,11 @@ class Fz_User_Factory_Database extends Fz_User_Factory_Abstract {
      * @return array            User attributes if user was found, null if not
      */
     protected function _findByUsernameAndPassword ($username, $password) {
+        $algorithm = trim ($this->getOption ('db_password_algorithm'));
+
+        if (empty ($algorithm) && $this->getOption ('db_table') == 'fz_user')
+            return $this->_findInternalUserByUsernameAndPassword ($username, $password);
+
         $bindValues = array (':username' => $username,
                              ':password' => $password);
         $sql = 'SELECT * FROM '.$this->getOption ('db_table').' WHERE '
@@ -60,8 +65,6 @@ class Fz_User_Factory_Database extends Fz_User_Factory_Abstract {
               .'=:username AND '
               .fz_config_get ('user_factory_options', 'db_password_field')
               .'=';
-        
-        $algorithm = trim ($this->getOption ('db_password_algorithm'));
 
         if (empty ($algorithm)) {
             if (fz_config_get ('user_factory_options', 'db_table') == 'fz_user')
@@ -83,6 +86,59 @@ class Fz_User_Factory_Database extends Fz_User_Factory_Abstract {
         }
 
         return $this->fetchOne ($sql, $bindValues);
+    }
+
+    /**
+     * Retrieve a user from the built-in fz_user table.
+     *
+     * Passwords are verified in PHP so that modern hashes
+     * (password_hash / bcrypt / argon2) are supported. Legacy SHA1 hashes
+     * (salted, from FileZ <= 2.1.0) are still accepted and transparently
+     * upgraded to password_hash() on successful login.
+     *
+     * @param string $username
+     * @param string $password
+     * @return array            User attributes if user was found, null if not
+     */
+    private function _findInternalUserByUsernameAndPassword ($username, $password) {
+        $passwordField = fz_config_get ('user_factory_options', 'db_password_field');
+        $sql = 'SELECT * FROM '.$this->getOption ('db_table').' WHERE '
+              .fz_config_get ('user_factory_options', 'db_username_field')
+              .'=:username';
+        $user = $this->fetchOne ($sql, array (':username' => $username));
+        if ($user === null)
+            return null;
+
+        $storedHash = $user[$passwordField];
+        $isModernHash = (strlen ($storedHash) !== 40);
+        $isValid = $isModernHash
+            ? password_verify ($password, $storedHash)
+            : (hash_equals ($storedHash, sha1 ($user['salt'].$password)));
+
+        if (! $isValid)
+            return null;
+
+        $this->_rehashPassword ($user, $password, $passwordField);
+        return $user;
+    }
+
+    /**
+     * Upgrade the stored password hash to password_hash() when needed.
+     *
+     * @param array  $user             User attributes as fetched from database
+     * @param string $plaintextPassword
+     * @param string $passwordField    Name of the password column
+     */
+    private function _rehashPassword (array $user, $plaintextPassword, $passwordField) {
+        if (! password_needs_rehash ($user[$passwordField], PASSWORD_DEFAULT))
+            return;
+
+        $sql = 'UPDATE '.$this->getOption ('db_table')
+              .' SET '.$passwordField.'=:hash WHERE id=:id';
+        $stmt = $this->getConnection ()->prepare ($sql);
+        $stmt->bindValue (':hash', password_hash ($plaintextPassword, PASSWORD_DEFAULT));
+        $stmt->bindValue (':id', $user['id']);
+        $stmt->execute ();
     }
 
     /**

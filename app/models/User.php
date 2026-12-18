@@ -67,8 +67,10 @@ class App_Model_User extends Fz_Db_Table_Row_Abstract {
 
         $sql = null;
         if ($algorithm === null) {
-            $sql = 'SHA1(CONCAT(:salt,:password))';
-            $this->_updatedColumns [] = 'salt'; // to force PDO::bindValue when updating
+            // Built-in user table: passwords are hashed with password_hash()
+            // (bcrypt/argon2). The salt column is kept for legacy SHA1 hashes
+            // and transparent re-hashing at login time.
+            $this->password = password_hash ($password, PASSWORD_DEFAULT);
         }
         else if ($algorithm == 'MD5') {
             $sql = 'MD5(:password)';

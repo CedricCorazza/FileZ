@@ -195,7 +195,7 @@ class App_Controller_Install extends Fz_Controller {
                                $config['user_factory_options']['db_server_password']);
 
                 $db->setAttribute (PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                $db->exec ('SET NAMES \'utf8\'');
+                $db->exec ('SET NAMES \'utf8mb4\'');
                 option ('db_conn', $db);
             } catch (Exception $e) {
                 $errors [] = array (
@@ -262,7 +262,7 @@ class App_Controller_Install extends Fz_Controller {
                            $config['db']['password']);
             
             $db->setAttribute (PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            $db->exec ('SET NAMES \'utf8\'');
+            $db->exec ('SET NAMES \'utf8mb4\'');
             option ('db_conn', $db); // Store for later use
         } catch (Exception $e) {
             $errors [] = array (

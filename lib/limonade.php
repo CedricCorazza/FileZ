@@ -111,15 +111,14 @@ function remove_magic_quotes($array)
   return $array;
 }
 
-if (get_magic_quotes_gpc())
+if (function_exists('get_magic_quotes_gpc') && get_magic_quotes_gpc())
 {
   $_GET    = remove_magic_quotes($_GET);
   $_POST   = remove_magic_quotes($_POST);
   $_COOKIE = remove_magic_quotes($_COOKIE);
-  ini_set('magic_quotes_gpc', 0);
 }
 
-if(function_exists('set_magic_quotes_runtime') && get_magic_quotes_runtime()) set_magic_quotes_runtime(false);
+if(function_exists('get_magic_quotes_runtime') && function_exists('set_magic_quotes_runtime') && get_magic_quotes_runtime()) set_magic_quotes_runtime(false);
 
 # C. Disable error display
 #    by default, no error reporting; it will be switched on later in run().
@@ -838,7 +837,6 @@ function error_type($num = null)
               E_USER_ERROR         => 'USER ERROR',
               E_USER_WARNING       => 'USER WARNING',
               E_USER_NOTICE        => 'USER NOTICE',
-              E_STRICT             => 'STRICT NOTICE',
               E_RECOVERABLE_ERROR  => 'RECOVERABLE ERROR',
               E_DEPRECATED         => 'DEPRECATED WARNING',
               E_USER_DEPRECATED    => 'USER DEPRECATED WARNING',
@@ -1224,7 +1222,7 @@ function route_build($method, $path_or_array, $func, $options = array())
 
   if($path[0] == "^")
   {
-    if($path{strlen($path) - 1} != "$") $path .= "$";
+    if($path[strlen($path) - 1] != "$") $path .= "$";
      $pattern = "#".$path."#i";
   }
   else if(empty($path) || $path == "/")
