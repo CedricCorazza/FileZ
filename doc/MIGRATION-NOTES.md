@@ -47,7 +47,7 @@ scripts manquants de `config/db/migrations/` puis met à jour `db_version`.
    ```sql
    SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES
     WHERE TABLE_SCHEMA='filez';            -- InnoDB partout
-   SELECT `key`, `value` FROM fz_info;     -- db_version = 2.1.0-4
+   SELECT `key`, `value` FROM fz_info;     -- db_version = 2.1.0-5
    SHOW COLUMNS FROM fz_user LIKE 'password';  -- varchar(255)
    ```
 
@@ -56,13 +56,14 @@ Migration manuelle possible (déconseillé : penser alors à mettre à jour
 migrations) :
 
 ```bash
-mariadb -u filez -p filez filez < config/db/migrations/filez-2.1.0-4.sql
+mariadb -u filez -p filez filez < config/db/migrations/filez-2.1.0-5.sql
 mariadb -u filez -p filez filez \
-  -e "UPDATE fz_info SET value='2.1.0-4' WHERE \`key\`='db_version';"
+  -e "UPDATE fz_info SET value='2.1.0-5' WHERE \`key\`='db_version';"
 ```
 
-Si la base est en version 2.1.0-2, la migration `filez-2.1.0-3.sql`
-(ajout de la colonne `quota`) doit passer avant la 2.1.0-4.
+La migration `filez-2.1.0-4.sql` d'origine (colonne `quota` NOT NULL
+DEFAULT '2G') doit être passée avant la 2.1.0-5 ; sur une base en
+`db_version` 2.1.0-4, seule la 2.1.0-5 s'exécute.
 
 ### Cas 2 : installation fraîche (sans données)
 
@@ -72,7 +73,7 @@ mariadb -u filez -p filez filez < config/db/schema.sql
 
 `schema.sql` crée directement la structure finale (InnoDB, utf8mb4,
 tables ordonnées pour satisfaire les clés étrangères) et positionne
-`db_version` à 2.1.0-4. Ne pas utiliser `filez-2.1.0-4.sql` sur une base
+`db_version` à 2.1.0-5. Ne pas utiliser `filez-2.1.0-5.sql` sur une base
 vide : ce script ne contient que des `ALTER TABLE`.
 
 ## 4. Mots de passe
