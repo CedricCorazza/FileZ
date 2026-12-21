@@ -143,9 +143,11 @@ reste valable tel quel.
   `File::invitedAction`, également inexistante (fonctionnalité
   d'invitations jamais terminée upstream).
 - Le bouton « Partager » (href `…/share`, normalement intercepté par
-  jQuery pour ouvrir une modale) dispose désormais d'une route de
-  repli `/:file_hash/share` → `File::emailForm`, qui affiche le
-  formulaire de partage par mail si le JavaScript ne s'exécute pas.
+  jQuery pour ouvrir une modale) dispose désormais de deux routes de
+  repli : `/:file_hash/share` en GET → `File::emailForm` (formulaire
+  de partage par mail si le JavaScript ne s'exécute pas) et en POST
+  → `File::email`, car le formulaire `_mailForm.php` n'a pas
+  d'attribut `action` et POSTe vers l'URL courante.
 - `check_cron()` (pied de page) ne touche plus la base quand la
   connexion est absente : auparavant, toute erreur de connexion PDO
   en amont (`before()`) était masquée par l'erreur fatale « Unexisting
