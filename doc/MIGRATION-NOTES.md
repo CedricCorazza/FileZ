@@ -146,6 +146,12 @@ reste valable tel quel.
   jQuery pour ouvrir une modale) dispose désormais d'une route de
   repli `/:file_hash/share` → `File::emailForm`, qui affiche le
   formulaire de partage par mail si le JavaScript ne s'exécute pas.
+- `check_cron()` (pied de page) ne touche plus la base quand la
+  connexion est absente : auparavant, toute erreur de connexion PDO
+  en amont (`before()`) était masquée par l'erreur fatale « Unexisting
+  database connection » provoquée par le rendu de la page d'erreur
+  elle-même. Le vrai message (« Can't connect to the database »)
+  s'affiche désormais.
 - À supprimer ou implémenter dans une évolution ultérieure.
 
 ## 8. Recette effectuée en environnement de test

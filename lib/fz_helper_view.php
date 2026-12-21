@@ -119,7 +119,9 @@ function get_mimetype_icon_url ($mimetype, $size = 32) {
 }
 
 function check_cron() {
-    if (! option ('installing')) {
+    if (option ('installing') || option ('db_conn') === null)
+        return;
+    try {
         $lastCron = Fz_Db::getTable('Info')->getLastCronTimestamp();
         $freq = fz_config_get ('cron', 'frequency');
 
@@ -127,5 +129,7 @@ function check_cron() {
             Fz_Db::getTable('Info')->setLastCronTimestamp(date('Y-m-d H:i:s'));
             return "<script src='".url_for('admin/checkFiles')."'></script>";
         }
+    } catch (Throwable $e) {
+        return;
     }
 }
