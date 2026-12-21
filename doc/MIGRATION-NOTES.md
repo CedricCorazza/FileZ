@@ -138,9 +138,14 @@ reste valable tel quel.
 
 - La route `/admin/invitations` pointe vers `Admin::invitationsAction`
   qui n'existe pas dans le code d'origine (erreur fatale, déjà en PHP 5.6).
-- La route `/:file_hash` par défaut appelle `File::invitedAction`,
-  également inexistante ; les routes fonctionnelles sont
-  `/:file_hash/view` et `/:file_hash/download`.
+- La route `/:file_hash/invite` appelle `File::inviteAction`, inexistante ;
+  la route attrape-tout `/:file_hash/:invitation_hash` appelle
+  `File::invitedAction`, également inexistante (fonctionnalité
+  d'invitations jamais terminée upstream).
+- Le bouton « Partager » (href `…/share`, normalement intercepté par
+  jQuery pour ouvrir une modale) dispose désormais d'une route de
+  repli `/:file_hash/share` → `File::emailForm`, qui affiche le
+  formulaire de partage par mail si le JavaScript ne s'exécute pas.
 - À supprimer ou implémenter dans une évolution ultérieure.
 
 ## 8. Recette effectuée en environnement de test
