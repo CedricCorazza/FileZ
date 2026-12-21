@@ -147,7 +147,7 @@ class Zend_Ldap
      */
     public function getResource()
     {
-        if (!is_resource($this->_resource) || $this->_boundUser === false) {
+        if ((!is_resource($this->_resource) && !($this->_resource instanceof LDAP\Connection)) || $this->_boundUser === false) {
             $this->bind();
         }
         return $this->_resource;
@@ -659,7 +659,8 @@ class Zend_Ldap
             throw new Zend_Ldap_Exception(null, 'Invalid account filter');
         }
 
-        if (!is_resource($this->getResource())) {
+        $resource = $this->getResource();
+        if (!is_resource($resource) && !($resource instanceof LDAP\Connection)) {
             $this->bind();
         }
 
@@ -697,7 +698,7 @@ class Zend_Ldap
      */
     public function disconnect()
     {
-        if (is_resource($this->_resource)) {
+        if (is_resource($this->_resource) || $this->_resource instanceof LDAP\Connection) {
             @ldap_unbind($this->_resource);
         }
         $this->_resource = null;
@@ -775,9 +776,9 @@ class Zend_Ldap
         /* Only OpenLDAP 2.2 + supports URLs so if SSL is not requested, just
          * use the old form.
          */
-        $resource = ($useUri) ? @ldap_connect($this->_connectString) : @ldap_connect($host, $port);
+        $resource = @ldap_connect($this->_connectString);
 
-        if (is_resource($resource) === true) {
+        if (is_resource($resource) || $resource instanceof LDAP\Connection) {
             $this->_resource = $resource;
             $this->_boundUser = false;
 
@@ -866,7 +867,7 @@ class Zend_Ldap
             }
         }
 
-        if (!is_resource($this->_resource)) {
+        if (!is_resource($this->_resource) && !($this->_resource instanceof LDAP\Connection)) {
             $this->connect();
         }
 
@@ -986,7 +987,7 @@ class Zend_Ldap
             require_once 'Zend/Ldap/Exception.php';
             throw new Zend_Ldap_Exception($this, 'searching: ' . $filter);
         }
-        if ($sort !== null && is_string($sort)) {
+        if ($sort !== null && is_string($sort) && function_exists('ldap_sort')) {
             $isSorted = @ldap_sort($this->getResource(), $search, $sort);
             if($isSorted === false) {
                 /**
