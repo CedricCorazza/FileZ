@@ -103,7 +103,7 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     public function close()
     {
         $isClosed = false;
-        if (is_resource($this->_resultId)) {
+        if ((is_resource($this->_resultId) || $this->_resultId instanceof LDAP\Result)) {
              $isClosed = @ldap_free_result($this->_resultId);
              $this->_resultId = null;
              $this->_current = null;
@@ -193,10 +193,10 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     #[\ReturnTypeWillChange]
     public function current()
     {
-        if (!is_resource($this->_current)) {
+        if (!(is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry)) {
             $this->rewind();
         }
-        if (!is_resource($this->_current)) {
+        if (!(is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry)) {
             return null;
         }
 
@@ -239,10 +239,10 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     #[\ReturnTypeWillChange]
     public function key()
     {
-        if (!is_resource($this->_current)) {
+        if (!(is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry)) {
             $this->rewind();
         }
-        if (is_resource($this->_current)) {
+        if ((is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry)) {
             $currentDn = @ldap_get_dn($this->_ldap->getResource(), $this->_current);
             if ($currentDn === false) {
                 /** @see Zend_Ldap_Exception */
@@ -264,7 +264,7 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     #[\ReturnTypeWillChange]
     public function next()
     {
-        if (is_resource($this->_current)) {
+        if ((is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry)) {
             $this->_current = @ldap_next_entry($this->_ldap->getResource(), $this->_current);
             /** @see Zend_Ldap_Exception */
             require_once 'Zend/Ldap/Exception.php';
@@ -289,7 +289,7 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     #[\ReturnTypeWillChange]
     public function rewind()
     {
-        if (is_resource($this->_resultId)) {
+        if ((is_resource($this->_resultId) || $this->_resultId instanceof LDAP\Result)) {
             $this->_current = @ldap_first_entry($this->_ldap->getResource(), $this->_resultId);
             /** @see Zend_Ldap_Exception */
             require_once 'Zend/Ldap/Exception.php';
@@ -310,7 +310,7 @@ class Zend_Ldap_Collection_Iterator_Default implements Iterator, Countable
     #[\ReturnTypeWillChange]
     public function valid()
     {
-        return (is_resource($this->_current));
+        return ((is_resource($this->_current) || $this->_current instanceof LDAP\ResultEntry));
     }
 
 }
