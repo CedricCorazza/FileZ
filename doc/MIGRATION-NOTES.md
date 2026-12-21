@@ -7,7 +7,8 @@ PHP 8.4 / MariaDB 11.8, telle qu'implémentée dans la branche
 ## 1. Prérequis serveur
 
 - PHP **8.4** avec les extensions : `pdo_mysql`, `gettext` (i18n), `ldap`
-  (authentification LDAP), `curl` (authentification CAS), `mbstring`
+  (authentification LDAP), `curl` (authentification CAS), `mbstring`,
+  `dom` (validation des tickets CAS, paquet `php8.4-xml`)
 - MariaDB **11.8** (validé en test sur 11.8.9)
 - Répertoires inscriptibles par le serveur web : `log_dir` et `upload_dir`
   définis dans `config/filez.ini`

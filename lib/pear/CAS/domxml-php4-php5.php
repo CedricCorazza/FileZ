@@ -47,7 +47,7 @@ function xpath_new_context($dom_document) {return new php4DOMXPath($dom_document
 
 class php4DOMAttr extends php4DOMNode
 {
- function php4DOMAttr($aDOMAttr) {$this->myDOMNode=$aDOMAttr;}
+ function __construct($aDOMAttr) {$this->myDOMNode=$aDOMAttr;}
  function Name() {return $this->myDOMNode->name;}
  function Specified() {return $this->myDOMNode->specified;}
  function Value() {return $this->myDOMNode->value;}
@@ -55,7 +55,7 @@ class php4DOMAttr extends php4DOMNode
 
 class php4DOMDocument extends php4DOMNode
 {
- function php4DOMDocument($filename='')
+ function __construct($filename='')
  {
   $this->myDOMNode=new DOMDocument();
   if ($filename!='') $this->myDOMNode->load($filename);
@@ -117,7 +117,7 @@ class php4DOMNode
 {
  var $myDOMNode;
  var $myOwnerDocument;
- function php4DOMNode($aDomNode,$aOwnerDocument)
+ function __construct($aDomNode,$aOwnerDocument)
  {
   $this->myDOMNode=$aDomNode;
   $this->myOwnerDocument=$aOwnerDocument;
@@ -177,7 +177,7 @@ class php4DOMNode
    while ($node=$myDOMNodeList->item($i))
    {
     if (($node->nodeType==XML_ELEMENT_NODE)||
-        (($node->nodeType==XML_TEXT_NODE)&&!ereg('^([[:cntrl:]]|[[:space:]])*$',$node->nodeValue)))
+        (($node->nodeType==XML_TEXT_NODE)&&!preg_match('~^([[:cntrl:]]|[[:space:]])*$~',$node->nodeValue)))
      return false;
     $i++;
    }
@@ -213,7 +213,7 @@ class php4DOMNodelist
 {
  var $myDOMNodelist;
  var $nodeset;
- function php4DOMNodelist($aDOMNodelist,$aOwnerDocument)
+ function __construct($aDOMNodelist,$aOwnerDocument)
  {
   $this->myDOMNodelist=$aDOMNodelist;
   $this->nodeset=array();
@@ -231,7 +231,7 @@ class php4DOMXPath
 {
  var $myDOMXPath;
  var $myOwnerDocument;
- function php4DOMXPath($dom_document)
+ function __construct($dom_document)
  {
   $this->myOwnerDocument=$dom_document;
   $this->myDOMXPath=new DOMXPath($dom_document->myDOMNode);
@@ -252,7 +252,7 @@ if (extension_loaded('xsl'))
  class php4DomXsltStylesheet
  {
   var $myxsltProcessor;
-  function php4DomXsltStylesheet($dom_document)
+  function __construct($dom_document)
   {
    $this->myxsltProcessor=new xsltProcessor();
    $this->myxsltProcessor->importStyleSheet($dom_document);
