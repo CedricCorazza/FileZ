@@ -167,9 +167,9 @@ class App_Controller_User extends Fz_Controller {
     public function shorthandSizeToBytes ($size) {
         $size = str_replace (' ', '', $size);
         switch(strtolower($size[strlen($size)-1])) {
-            case 'g': $size *= 1024;
-            case 'm': $size *= 1024;
-            case 'k': $size *= 1024;
+            case 'g': $size = floatval ($size) * 1024;
+            case 'm': $size = floatval ($size) * 1024;
+            case 'k': $size = floatval ($size) * 1024;
         }
         return floatval ($size);
     }
