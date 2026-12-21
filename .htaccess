@@ -6,6 +6,13 @@
   # RewriteBase /my_app/ # if your app is in a subfolder
   # RewriteBase /web/
 
+  # Answer 404 for nonexistent static assets instead of routing them to
+  # FileZ (e.g. /images/progressbar.gif requested by the jQuery progressbar
+  # plugin, whose default path is /images/)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} \.(gif|png|jpe?g|css|js|ico|swf|svg|woff2?|ttf|eot)$ [NC]
+  RewriteRule ^ - [R=404,L]
+
   RewriteCond %{REQUEST_URI} !favicon.ico
   RewriteCond %{REQUEST_URI} !doc/user/(.*)\.
   RewriteCond %{REQUEST_URI} !resources/(.*)\.
@@ -13,6 +20,14 @@
 </IfModule>
 
 <IfModule mod_php5.c>
+  php_value file_uploads On
+  php_value upload_max_filesize 5G
+  php_value post_max_size       5G
+  php_value max_input_time      1200
+  php_value max_execution_time  1200
+</IfModule>
+
+<IfModule mod_php.c>
   php_value file_uploads On
   php_value upload_max_filesize 5G
   php_value post_max_size       5G
