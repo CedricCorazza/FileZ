@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: filez-2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2011-05-09 14:52+0100\n"
-"PO-Revision-Date: 2026-12-22 20:26+0100\n"
+"PO-Revision-Date: 2026-12-22 20:32+0100\n"
 "Last-Translator: Cédric CORAZZA <cedric.corazza@wanadoo.fr>\n"
 "Language-Team: Arnaud Didry <arnaud.didry@univ-avignon.fr>\n"
 "Language: fr_FR\n"
@@ -256,7 +256,7 @@ msgstr "Disponible du  %available_from% au %available_until%"
 
 #: /home/marcelf/filez/app/views/file/preview.php:25
 msgid "Uploaded by"
-msgstr "Envoyé par"
+msgstr "Déposé par"
 
 #: /home/marcelf/filez/app/views/file/preview.php:29
 #: /home/marcelf/filez/app/views/main/index.php:29
@@ -296,7 +296,7 @@ msgstr "Message (l'adresse de téléchargement du fichier sera automatiquement a
 #: /home/marcelf/filez/app/views/file/_mailForm.php:12
 #: /home/marcelf/filez/app/views/main/index.php:109
 msgid "You can download the file I uploaded here"
-msgstr "Vous pouvez télécharger le fichier que j'ai envoyé ici"
+msgstr "Vous pouvez télécharger le fichier que j'ai déposé ici"
 
 #: /home/marcelf/filez/app/views/file/_mailForm.php:14
 msgid "Open in my email client"
@@ -304,7 +304,7 @@ msgstr "Ouvrir dans ma messagerie"
 
 #: /home/marcelf/filez/app/views/file/_mailForm.php:18
 msgid "Send"
-msgstr "Envoyer"
+msgstr "Déposer"
 
 #: /home/marcelf/filez/app/views/main/index.php:2
 #: /home/marcelf/filez/app/views/main/index.php:123
@@ -365,7 +365,7 @@ msgstr "Utiliser un mot de passe"
 
 #: /home/marcelf/filez/app/views/main/index.php:48
 msgid "Upload"
-msgstr "Envoyer"
+msgstr "Déposer"
 
 #: /home/marcelf/filez/app/views/main/index.php:55
 msgid "Uploaded files"
