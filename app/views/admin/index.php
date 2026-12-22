@@ -1,5 +1,5 @@
-<h2><?php echo __('Admin dashboard') ?></h2>
+<h2><?php echo __('Tableau de bord admininistrateur') ?></h2>
 
-<?php echo __r('Manage %NumberOfUsers% users</a> and %NumberOfFiles% files</a>.', array(
+<?php echo __r('%NumberOfUsers% utilisateurs</a> et %NumberOfFiles% fichiers</a>.', array(
     'NumberOfUsers'=>'<a href="'.url_for ('admin/users').'">'.$numberOfUsers,
     'NumberOfFiles'=>'<a href="'.url_for ('admin/files').'">'.$numberOfFiles )) ?> (<?php echo $totalDiskSpace ?>).
