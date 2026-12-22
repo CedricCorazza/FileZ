@@ -158,8 +158,8 @@ $.fn.initFileActions = function () {
             my: 'bottom center', 
             at: 'top center'
         },
-        style: { 
-            tip: true,
+        style: {
+            tip: { corner: true },
             classes: 'ui-tooltip-dark ui-tooltip-rounded ui-tooltip-shadow'
         }
     });
