@@ -3,24 +3,23 @@ msgstr ""
 "Project-Id-Version: filez-2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2011-05-09 14:52+0100\n"
-"PO-Revision-Date: 2011-05-09 15:11+0100\n"
-"Last-Translator: Arnaud Didry <arnaud.didry@univ-avignon.fr>\n"
+"PO-Revision-Date: 2026-12-22 19:53+0100\n"
+"Last-Translator: Cédric CORAZZA <cedric.corazza@wanadoo.fr>\n"
 "Language-Team: Arnaud Didry <arnaud.didry@univ-avignon.fr>\n"
-"Language: \n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Poedit-Language: French\n"
-"X-Poedit-Country: FRANCE\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Poedit-SourceCharset: utf-8\n"
 "X-Poedit-KeywordsList: __r;__;__p\n"
-"X-Poedit-Basepath: /home/marcelf/filez/\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Poedit-Basepath: /home/marcelf/filez\n"
+"X-Generator: Poedit 3.6\n"
 "X-Poedit-SearchPath-0: /home/marcelf/filez\n"
 
 #: /home/marcelf/filez/app/models/User.php:111
 msgid "\"%s%\" is not a valid email."
-msgstr "\"%s%\" n'est pas un email valide."
+msgstr "« %s% » n'est pas une adresse électronique valide."
 
 #: /home/marcelf/filez/app/models/User.php:114
 msgid "The username should not be blank"
@@ -32,11 +31,11 @@ msgstr "Le mot de passe est trop court."
 
 #: /home/marcelf/filez/app/models/User.php:121
 msgid "This username is already used."
-msgstr "Ce nom d'utilisateur est déjà utilisé"
+msgstr "Ce nom d'utilisateur est déjà utilisé."
 
 #: /home/marcelf/filez/app/models/User.php:124
 msgid "This email is already used."
-msgstr "Cette adresse email est déjà utilisé."
+msgstr "Cette adresse électronique est déjà utilisée."
 
 #: /home/marcelf/filez/app/models/User.php:129
 msgid "This username belongs to another user."
@@ -44,12 +43,12 @@ msgstr "Ce nom d'utilisateur est déjà utilisé."
 
 #: /home/marcelf/filez/app/models/User.php:133
 msgid "This email belongs to another user."
-msgstr "Cette adresse email est déjà utilisée."
+msgstr "Cette adresse électronique est déjà utilisée."
 
 #: /home/marcelf/filez/app/models/File.php:149
 #: /home/marcelf/filez/app/models/DbTable/File.php:249
 msgid "B"
-msgstr "o"
+msgstr "octets"
 
 #: /home/marcelf/filez/app/models/File.php:149
 #: /home/marcelf/filez/app/models/DbTable/File.php:249
@@ -72,33 +71,32 @@ msgid "TB"
 msgstr "To"
 
 #: /home/marcelf/filez/app/controllers/Admin.php:95
-#, fuzzy
 msgid "[FileZ] Your file \"%file_name%\" is going to be deleted"
-msgstr "[FileZ] Votre fichier \"%file_name%\" va prochainement être supprimé"
+msgstr "[FileZ] Votre fichier « %file_name% » va prochainement être supprimé"
 
 #: /home/marcelf/filez/app/controllers/Admin.php:97
 msgid "email_delete_notif (%file_name%, %file_url%, %filez_url%, %available_until%)"
 msgstr ""
 "Bonjour,\n"
 "\n"
-"La durée de vie du fichier '%file_name%' que vous avez déposé arrive à expiration, il sera automatiquement supprimé le %available_until%.\n"
+"La durée de vie du fichier « %file_name% » que vous avez déposé arrive à expiration, il sera automatiquement supprimé le %available_until%.\n"
 "\n"
 "Rappel de l'adresse du fichier : %file_url%\n"
 "\n"
 "\n"
 "\n"
-"-----NE REPONDEZ PAS A CE MESSAGE ! Il a été généré automatiquement, votre réponse n'aboutirait pas !"
+"-----NE RÉPONDEZ PAS À CE MESSAGE ! Il a été généré automatiquement, votre réponse n'aboutirait pas !"
 
 #: /home/marcelf/filez/app/controllers/Upload.php:157
 msgid "[FileZ] \"%file_name%\" uploaded successfuly"
-msgstr "[Filez] Votre fichier \"%file_name%\" a correctement été envoyé"
+msgstr "[Filez] Votre fichier « %file_name% » a été téléversé correctement"
 
 #: /home/marcelf/filez/app/controllers/Upload.php:159
 msgid "email_upload_success (%file_name%, %file_url%, %filez_url%, %available_from%, %available_until%)"
 msgstr ""
 "Bonjour,\n"
 "\n"
-"Votre fichier \"%file_name%\" a bien été déposé sur la plateforme Filez.\n"
+"Votre fichier « %file_name% » a bien été déposé sur la plateforme Filez.\n"
 "\n"
 "Veuillez communiquer l'adresse suivante aux personnes avec qui vous désirez partager ce fichier, afin qu'elles puissent le télécharger : %file_url%\n"
 "\n"
@@ -106,31 +104,39 @@ msgstr ""
 "\n"
 "\n"
 "\n"
-"-----NE REPONDEZ PAS A CE MESSAGE !Il a été généré automatiquement, votre réponse n'aboutirait pas !"
+"-----NE RÉPONDEZ PAS À CE MESSAGE ! Il a été généré automatiquement, votre réponse n'aboutirait pas !"
 
 #: /home/marcelf/filez/app/controllers/Upload.php:237
 msgid "The file was successfuly uploaded"
-msgstr "Le fichier a été correctement envoyé"
+msgstr "Le fichier a été téléversé correctement"
 
 #: /home/marcelf/filez/app/controllers/Upload.php:254
 msgid "An error occured while uploading the file."
-msgstr "Une erreur s'est produite pendant l'envoi du fichier."
+msgstr "Une erreur s'est produite pendant le téléversement du fichier."
 
 #: /home/marcelf/filez/app/controllers/Upload.php:271
 msgid "The uploaded file exceeds the max file size."
-msgstr "La taille du fichier dépasse la taille maximale.."
+msgstr "La taille du fichier dépasse la taille maximale."
 
 #: /home/marcelf/filez/app/controllers/Upload.php:276
 msgid "The uploaded file was only partially uploaded."
-msgstr "Le fichier n'a été que partiellement envoyé."
+msgstr "Le fichier n'a été que partiellement téléversé."
 
 #: /home/marcelf/filez/app/controllers/Upload.php:280
 msgid "No file was uploaded."
-msgstr "Aucun fichier n'a été envoyé"
+msgstr "Aucun fichier n'a été téléversé."
 
 #: /home/marcelf/filez/app/controllers/Upload.php:283
 msgid "You exceeded your disk space quota (%space%)."
 msgstr "Vous avez dépassé votre quota disque (%space%)."
+
+#: /home/marcelf/filez/app/controllers/Upload.php:309
+msgid "No file was uploaded"
+msgstr "Aucun fichier téléversé"
+
+#: /home/marcelf/filez/app/controllers/Upload.php:318
+msgid "A virus was found in the file."
+msgstr "Un virus a été trouvé dans ce fichier."
 
 #: /home/marcelf/filez/app/controllers/Help.php:54
 msgid "This documentation does not exist"
@@ -155,7 +161,7 @@ msgstr "Aucun fichier n'existe pour ce code"
 
 #: /home/marcelf/filez/app/controllers/File.php:140
 msgid "File deleted."
-msgstr "Fichier supprimé"
+msgstr "Fichier supprimé."
 
 #: /home/marcelf/filez/app/controllers/File.php:170
 msgid "[FileZ] \"%sender%\" wants to share a file with you"
@@ -166,18 +172,19 @@ msgid "email_share_file (%file_name%, %file_url%, %sender%, %msg%)"
 msgstr ""
 "Bonjour,\n"
 "\n"
-"%sender% souhaite partager le fichier \"%file_name%\" avec vous. Vous pourrez le télécharger à l'adresse : %file_url% .\n"
+"%sender% souhaite partager le fichier « %file_name% » avec vous. Vous pourrez le télécharger à l'adresse : %file_url% .\n"
 "\n"
 "Voici le contenu de son message :\n"
+"\n"
 "%msg%"
 
 #: /home/marcelf/filez/app/controllers/File.php:192
 msgid "Email address \"%email%\" is incorrect, please correct it."
-msgstr "L'adresse email \"%email%\" est incorrecte, veuillez la corriger."
+msgstr "L'adresse électronique « %email% » est incorrecte, veuillez la corriger."
 
 #: /home/marcelf/filez/app/controllers/File.php:204
 msgid "An error occured during email submission. Please try again."
-msgstr "Une erreur est survenue pendant l'envoi du fichier. Veuillez réessayer."
+msgstr "Une erreur est survenue pendant l'envoi du courriel. Veuillez réessayer."
 
 #: /home/marcelf/filez/app/controllers/File.php:252
 msgid "File is not available for download"
@@ -203,7 +210,7 @@ msgstr "Nom"
 
 #: /home/marcelf/filez/app/views/user/index.php:14
 msgid "Max size of data"
-msgstr "Max quota"
+msgstr "Quota max"
 
 #: /home/marcelf/filez/app/views/file/index.php:8
 msgid "Author"
@@ -213,11 +220,6 @@ msgstr "Auteur"
 #: /home/marcelf/filez/app/views/user/show.php:14
 msgid "Availability"
 msgstr "Disponibilité"
-
-#: /home/marcelf/filez/app/views/file/index.php:9
-#: /home/marcelf/filez/app/views/user/show.php:14
-msgid "Availability"
-msgstr "disponibilité"
 
 #: /home/marcelf/filez/app/views/file/index.php:10
 #: /home/marcelf/filez/app/views/user/show.php:15
@@ -254,7 +256,7 @@ msgstr "Disponible du  %available_from% au %available_until%"
 
 #: /home/marcelf/filez/app/views/file/preview.php:25
 msgid "Uploaded by"
-msgstr "Envoyé par"
+msgstr "Téléversé par"
 
 #: /home/marcelf/filez/app/views/file/preview.php:29
 #: /home/marcelf/filez/app/views/main/index.php:29
@@ -276,16 +278,16 @@ msgstr "Si ce n'est pas le cas, cliquez ici"
 
 #: /home/marcelf/filez/app/views/file/preview.php:60
 msgid "You need a password to download this file"
-msgstr "Vous devez entrer un mot de passe pour pouvoir télécharger ce fichier"
+msgstr "Vous devez saisir un mot de passe pour pouvoir télécharger ce fichier"
 
 #: /home/marcelf/filez/app/views/file/preview.php:67
 #, fuzzy
 msgid "The file is not available yet"
-msgstr "Le fichier n'est pas encore disponible au téléchargement"
+msgstr "Le fichier n'est plus disponible au téléchargement"
 
 #: /home/marcelf/filez/app/views/file/_mailForm.php:4
 msgid "Email addresses (space separated)"
-msgstr "Adresses email (séparées par des espaces)"
+msgstr "Adresses électroniques (séparées par des espaces)"
 
 #: /home/marcelf/filez/app/views/file/_mailForm.php:8
 msgid "Message (file url will automatically be added)"
@@ -294,7 +296,7 @@ msgstr "Message (l'adresse de téléchargement du fichier sera automatiquement a
 #: /home/marcelf/filez/app/views/file/_mailForm.php:12
 #: /home/marcelf/filez/app/views/main/index.php:109
 msgid "You can download the file I uploaded here"
-msgstr "Vous pouvez télécharger le fichier que j'ai envoyé ici"
+msgstr "Vous pouvez télécharger le fichier que j'ai téléversé ici"
 
 #: /home/marcelf/filez/app/views/file/_mailForm.php:14
 msgid "Open in my email client"
@@ -307,11 +309,11 @@ msgstr "Envoyer"
 #: /home/marcelf/filez/app/views/main/index.php:2
 #: /home/marcelf/filez/app/views/main/index.php:123
 msgid "Upload a new file"
-msgstr "Envoyer un nouveau fichier"
+msgstr "Téléverser un nouveau fichier"
 
 #: /home/marcelf/filez/app/views/main/index.php:7
 msgid "File (Max size: %size%)"
-msgstr "Fichier (Taille maximale: %size%)"
+msgstr "Fichier (Taille maximale : %size%)"
 
 #: /home/marcelf/filez/app/views/main/index.php:9
 msgid "File"
@@ -347,15 +349,15 @@ msgstr "Ajouter un commentaire (facultatif)"
 
 #: /home/marcelf/filez/app/views/main/index.php:35
 msgid "Send me email notifications when the file is uploaded and before it will be deleted"
-msgstr "M'envoyer des emails de notification lorsque le fichier va être supprimé"
+msgstr "M'envoyer des courriels de notification lorsque le fichier va être supprimé"
 
 #: /home/marcelf/filez/app/views/main/index.php:36
 msgid "Send me email notifications"
-msgstr "M'envoyer des emails de notification"
+msgstr "M'envoyer des courriels de notification"
 
 #: /home/marcelf/filez/app/views/main/index.php:41
 msgid "Ask a password to people who will download your file"
-msgstr "Utiliser un mot de passe pour protéger le télécharger du fichier"
+msgstr "Utiliser un mot de passe pour protéger le fichier à télécharger"
 
 #: /home/marcelf/filez/app/views/main/index.php:42
 msgid "Use a password to download"
@@ -367,11 +369,11 @@ msgstr "Envoyer"
 
 #: /home/marcelf/filez/app/views/main/index.php:55
 msgid "Uploaded files"
-msgstr "Fichiers envoyés"
+msgstr "Fichiers téléversés"
 
 #: /home/marcelf/filez/app/views/main/index.php:67
 msgid "Give this link to the person you want to share this file with"
-msgstr "Donner cette adresse internet aux personnes avec qui vous souhaitez partager le fichier"
+msgstr "Donner cette adresse Internet aux personnes avec qui vous souhaitez partager le fichier"
 
 #: /home/marcelf/filez/app/views/main/index.php:69
 msgid "or share using"
@@ -379,7 +381,7 @@ msgstr "ou partagez en utilisant"
 
 #: /home/marcelf/filez/app/views/main/index.php:72
 msgid "your email"
-msgstr "votre email"
+msgstr "votre messagerie"
 
 #: /home/marcelf/filez/app/views/main/index.php:75
 msgid "Facebook"
@@ -391,7 +393,7 @@ msgstr "Twitter"
 
 #: /home/marcelf/filez/app/views/main/index.php:105
 msgid "Are you sure to delete this file ?"
-msgstr "Êtes vous sûr de vouloir supprimer ce fichier ?"
+msgstr "Voulez-vous vraiment supprimer ce fichier ?"
 
 #: /home/marcelf/filez/app/views/main/index.php:106
 msgid "Unknown error"
@@ -459,7 +461,7 @@ msgstr "Créer un nouvel utilisateur"
 #: /home/marcelf/filez/app/views/user/show.php:7
 #: /home/marcelf/filez/app/views/user/edit.php:11
 msgid "Email"
-msgstr "Envoyer par email"
+msgstr "Envoyer par courriel"
 
 #: /home/marcelf/filez/app/views/user/create.php:18
 #: /home/marcelf/filez/app/views/user/edit.php:18
@@ -493,17 +495,13 @@ msgstr "Créer"
 msgid "Manage users"
 msgstr "Gérer les utilisateurs"
 
-#: /home/marcelf/filez/app/views/user/index.php:12
-msgid "File count"
-msgstr "Nb de fichiers"
-
 #: /home/marcelf/filez/app/views/user/index.php:11
 msgid "Role"
 msgstr "Rôle"
 
 #: /home/marcelf/filez/app/views/user/index.php:12
 msgid "File count"
-msgstr "Nom de fichiers"
+msgstr "Nb de fichiers"
 
 #: /home/marcelf/filez/app/views/user/index.php:13
 msgid "Disk usage"
@@ -524,7 +522,7 @@ msgstr "Modifier"
 
 #: /home/marcelf/filez/app/views/user/index.php:38
 msgid "Are you sure you want to delete the user \"%displayname%\" (%username%)"
-msgstr "Êtes vous sûr de vouloir supprimer l'utilisateur  \"%displayname%\" (%username%)"
+msgstr "Voulez-vous vraiment supprimer l'utilisateur  « %displayname% » (%username%) ?"
 
 #: /home/marcelf/filez/app/views/user/show.php:8
 msgid "Account created"
@@ -544,11 +542,11 @@ msgstr "non"
 
 #: /home/marcelf/filez/app/views/user/edit.php:1
 msgid "Edit user"
-msgstr "Modifier l'utilisateur "
+msgstr "Modifier l'utilisateur"
 
 #: /home/marcelf/filez/app/views/user/edit.php:12
 msgid "email"
-msgstr "email"
+msgstr "adresse électronique"
 
 #: /home/marcelf/filez/app/views/user/edit.php:32
 msgid "Update"
