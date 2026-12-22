@@ -2176,6 +2176,7 @@ function mime_type($ext = null)
     'movie'   => 'video/x-sgi-movie',
     'mp2'     => 'audio/mpeg',
     'mp3'     => 'audio/mpeg',
+    'mp4'     => 'application/video-x-generic',
     'mpe'     => 'video/mpeg',
     'mpeg'    => 'video/mpeg',
     'mpg'     => 'video/mpeg',
