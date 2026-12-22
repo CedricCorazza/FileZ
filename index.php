@@ -44,7 +44,7 @@
  * 
  */
 
-define ('FZ_VERSION', '2.1.0-5');
+define ('FZ_VERSION', '2.1.0-6');
 
 /**
  * Loading Zend for i18n classes and autoloader

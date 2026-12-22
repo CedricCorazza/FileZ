@@ -37,7 +37,7 @@ class App_Model_DbTable_File extends Fz_Db_Table_Abstract {
      * @return integer
      */
     public function hashToId ($hash) {
-        return base_convert ($hash, 36, 10);
+        return self::baseConvert ($hash, 36, 10);
     }
 
     /**
@@ -47,7 +47,46 @@ class App_Model_DbTable_File extends Fz_Db_Table_Abstract {
      * @return string   hash code
      */
     public function idToHash ($id) {
-        return base_convert ($id, 10, 36);
+        return self::baseConvert ($id, 10, 36);
+    }
+
+    private static function baseConvert ($value, $fromBase, $toBase) {
+        $digits = '0123456789abcdefghijklmnopqrstuvwxyz';
+        $dec = '0';
+        foreach (str_split (strtolower (trim ($value))) as $char) {
+            $dec = self::decMulAdd ($dec, $fromBase, (int) strpos ($digits, $char));
+        }
+        if ($toBase === 10)
+            return $dec;
+        $result = '';
+        while ($dec !== '0') {
+            $rem = 0;
+            $quot = '';
+            foreach (str_split ($dec) as $digit) {
+                $cur = $rem * 10 + (int) $digit;
+                $quot .= (string) intdiv ($cur, $toBase);
+                $rem = $cur % $toBase;
+            }
+            $quot = ltrim ($quot, '0');
+            $dec = $quot === '' ? '0' : $quot;
+            $result = $digits[$rem].$result;
+        }
+        return $result === '' ? '0' : $result;
+    }
+
+    private static function decMulAdd ($dec, $mul, $add) {
+        $result = '';
+        $carry = $add;
+        for ($i = strlen ($dec) - 1; $i >= 0; --$i) {
+            $cur = ((int) $dec[$i]) * $mul + $carry;
+            $result = ($cur % 10).$result;
+            $carry = intdiv ($cur, 10);
+        }
+        while ($carry > 0) {
+            $result = ($carry % 10).$result;
+            $carry = intdiv ($carry, 10);
+        }
+        return ltrim ($result, '0') === '' ? '0' : ltrim ($result, '0');
     }
 
 
@@ -59,7 +98,9 @@ class App_Model_DbTable_File extends Fz_Db_Table_Abstract {
      * @return string           Hash code
      */
     protected function generateRandomHash ($min, $max) {
-        $size = mt_rand ($min, min ($max, 10));
+        $max = min ($max, 25);
+        $min = min ($min, $max);
+        $size = mt_rand ($min, $max);
         $hash = '';
         for ($i = 0; $i < $size; ++$i) {
             $hash .= base_convert (mt_rand (0, 35), 10, 36);
@@ -77,7 +118,7 @@ class App_Model_DbTable_File extends Fz_Db_Table_Abstract {
         $max = fz_config_get('app', 'max_hash_size');
         $id = null;
         do {
-            $id = base_convert ($this->generateRandomHash ($min, $max), 36, 10);
+            $id = $this->hashToId ($this->generateRandomHash ($min, $max));
         } while ($this->rowExists ($id));
         return $id;
     }

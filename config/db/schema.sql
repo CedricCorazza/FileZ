@@ -20,7 +20,7 @@ CREATE TABLE `fz_info` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `fz_file` (
-  `id`              BIGINT UNSIGNED NOT NULL,
+  `id`              DECIMAL(39,0) UNSIGNED NOT NULL,
   `del_notif_sent`  BOOLEAN         DEFAULT 0,
   `file_name`       varchar(100)    NOT NULL,
   `file_size`       INTEGER         DEFAULT 0,
@@ -39,4 +39,4 @@ CREATE TABLE `fz_file` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `fz_info` (`key`, `value`) VALUES ('cron_freq', NOW());
-INSERT INTO `fz_info` (`key`, `value`) VALUES ('db_version', '2.1.0-5');
+INSERT INTO `fz_info` (`key`, `value`) VALUES ('db_version', '2.1.0-6');
