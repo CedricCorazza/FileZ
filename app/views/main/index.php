@@ -31,7 +31,7 @@
   </div>
   <ul id="options">
     <li id="option-email-notifications">
-      <input type="checkbox" name="email-notifications" id="email-notifications" checked="checked"/>
+      <input type="checkbox" name="email-notifications" id="email-notifications"/>
       <label for="email-notifications" title="<?php echo __('Send me email notifications when the file is uploaded and before it will be deleted') ?>">
         <?php echo __('Send me email notifications') ?>
       </label>
