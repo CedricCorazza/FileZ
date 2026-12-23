@@ -1631,7 +1631,7 @@ function url_for($params = null)
 function h($str, $quote_style = ENT_NOQUOTES, $charset = null)
 {
   if(is_null($charset)) $charset = strtoupper(option('encoding'));
-  return htmlspecialchars($str, $quote_style, $charset); 
+  return htmlspecialchars((string) $str, $quote_style, $charset);
 }
 
 /**
