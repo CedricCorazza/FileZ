@@ -59,7 +59,7 @@
         <label for="password">
           <?php echo __('You need a password to download this file') ?>
         </label>
-        <input type="password" name="password" id="password" class="password" size="4"/>
+        <input type="password" name="password" id="password" class="password" size="25"/>
         <input type="submit" value="<?php echo __('Download') ?>" class="awesome blue" />
       </form>
     <?php endif ?>
