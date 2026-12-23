@@ -107,7 +107,7 @@ class App_Controller_File extends Fz_Controller {
      */
     public function confirmDeleteAction () {
         $this->secure ();
-        $file = $this->getFile ();
+        $file = $this->getFileOrHome ();
         $user = $this->getUser ();
         if (! $user->is_admin) $this->checkOwner ($file, $user);
         set ('file', $file);
@@ -119,9 +119,8 @@ class App_Controller_File extends Fz_Controller {
      */
     public function deleteAction () {
         $this->secure ();
-        $file = $this->getFile ();
         $user = $this->getUser ();
-        if (! $user->is_admin) $this->checkOwner ($file, $user);
+        $file = $this->getFileOrHome ($user);
         $file->delete();
 
         if ($this->isXhrRequest())
@@ -227,6 +226,25 @@ class App_Controller_File extends Fz_Controller {
         $file = Fz_Db::getTable('File')->findByHash (params ('file_hash'));
         if ($file === null) {
             halt (NOT_FOUND, __('There is no file for this code'));
+        }
+        return $file;
+    }
+
+    /**
+     * Retrieve the requested file from database. If the file isn't found,
+     * send the user back to the file list with a notification instead of
+     * a 404 error page: delete links can point to files that were already
+     * deleted (stale file list, double submit, cron purge).
+     *
+     * @return App_Model_File
+     */
+    protected function getFileOrHome ($user = null) {
+        $file = Fz_Db::getTable('File')->findByHash (params ('file_hash'));
+        if ($file === null) {
+            flash ('notification', __('This file does not exist or has already been deleted'));
+            $user !== null && $user->is_admin
+                ? redirect_to ('/admin/files')
+                : redirect_to ('/');
         }
         return $file;
     }
