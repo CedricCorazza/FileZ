@@ -163,6 +163,10 @@ msgstr "Aucun fichier n'existe pour ce code"
 msgid "File deleted."
 msgstr "Fichier supprimé"
 
+#: /home/marcelf/filez/app/controllers/File.php:229
+msgid "This file does not exist or has already been deleted"
+msgstr "Ce fichier n'existe pas ou a déjà été supprimé"
+
 #: /home/marcelf/filez/app/controllers/File.php:170
 msgid "[FileZ] \"%sender%\" wants to share a file with you"
 msgstr "[FileZ] « %sender% » souhaite partager un fichier avec vous"
