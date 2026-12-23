@@ -30,11 +30,11 @@
                     success:function(data){
                         if(data.error)
                         {
-                            alert('Impossible de modifier le quota de l\'utilisateur car le quota entré à déjà été dépassé.');
+                            alert(<?php echo json_encode (__('Cannot update the user quota because it has already been exceeded.')) ?>);
                             $("#"+idUser+" .inputQuota").html(htmlVal);
                         }
                         else if(!data.success)
-                            alert('Une erreur est survenue lors de la sauvegarde du nouveau quota');
+                            alert(<?php echo json_encode (__('An error occurred while saving the new quota')) ?>);
                         else
                             $("#"+idUser+" .inputQuota").html(newVal);
                     }
@@ -52,7 +52,7 @@
 
 <h2 style='display: inline;'><?php echo __('Manage users') ?></h2>
 <span style="float: right; margin-right: 50px; font-style: italic; color: #8F837A; margin-bottom: 10px;">
-   <?php echo "Espace disponilbe sur le serveur : ".exec("df -h /nfsrw-test | tail -n 1 | cut -d' ' -f29");?>
+   <?php echo __ ('Free space on the server: ').exec("df -h /nfsrw-test | tail -n 1 | cut -d' ' -f29");?>
 </span>
 
 <!-- TODO : find a jquery plugin to order and paginate the user list -->

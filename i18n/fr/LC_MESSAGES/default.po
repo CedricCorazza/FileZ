@@ -612,3 +612,91 @@ msgstr "Cette page est sécurisée"
 
 #~ msgid "File upload stopped by extension."
 #~ msgstr "Envoi stoppé pour cause d'extension non autorisée."
+
+#: app/views/layout/admin.html.php:38
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+#: app/views/layout/admin.html.php:39
+msgid "Users"
+msgstr "Utilisateurs"
+
+#: app/views/layout/admin.html.php:40
+msgid "Files"
+msgstr "Fichiers"
+
+#: app/views/admin/index.php:1
+msgid "Administrator dashboard"
+msgstr "Tableau de bord administrateur"
+
+#: app/views/admin/index.php:3
+msgid "%NumberOfUsers% users</a> and %NumberOfFiles% files</a>."
+msgstr "%NumberOfUsers% utilisateurs</a> et %NumberOfFiles% fichiers</a>."
+
+#: app/views/file/confirmDelete.php:5
+msgid "Do you really want to delete: %filename%?"
+msgstr "Voulez-vous vraiment supprimer : %filename% ?"
+
+#: app/views/file/confirmDelete.php:8
+msgid "Yes, delete that file"
+msgstr "Oui, supprimer ce fichier"
+
+#: app/views/file/confirmDelete.php:9
+msgid "No, go back to previous page"
+msgstr "Non, retourner à la page précédente"
+
+#: app/views/user/show.php:5
+msgid "Email:"
+msgstr "Email :"
+
+#: app/views/user/show.php:7
+msgid "Account created:"
+msgstr "Compte créé le :"
+
+#: app/views/user/show.php:8
+msgid "Administrator:"
+msgstr "Administrateur :"
+
+#: app/views/file/preview.php:25
+msgid "Uploaded by:"
+msgstr "Déposé par :"
+
+#: app/views/file/preview.php:30
+msgid "Comments:"
+msgstr "Commentaires :"
+
+#: app/views/user/index.php:67
+msgid "Max quota"
+msgstr "Quota max"
+
+#: app/views/user/index.php:35
+msgid "Save"
+msgstr "Enregistrer"
+
+#: app/views/main/index.php:70
+msgid "or share using:"
+msgstr "ou partager via :"
+
+#: app/controllers/Upload.php:321
+msgid "An error occurred during a scan. Please contact the system administrator."
+msgstr "Une erreur est survenue pendant l'analyse. Veuillez contacter l'administrateur système."
+
+#: app/views/file/email.php:3
+msgid "Send the file by email"
+msgstr "Envoyer le fichier par email"
+
+#: app/views/user/index.php:55
+msgid "Free space on the server: "
+msgstr "Espace disponible sur le serveur : "
+
+#: app/views/user/index.php:33
+msgid "Cannot update the user quota because it has already been exceeded."
+msgstr "Impossible de modifier le quota de l'utilisateur car le quota saisi a déjà été dépassé."
+
+#: app/views/user/index.php:37
+msgid "An error occurred while saving the new quota"
+msgstr "Une erreur est survenue lors de la sauvegarde du nouveau quota"
+
+#: app/views/layout/doc.html.php:24
+msgid "Documentation"
+msgstr "Documentation"

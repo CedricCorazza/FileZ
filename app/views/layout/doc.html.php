@@ -21,7 +21,7 @@
     <?php echo partial ('layout/_header.php', (isset ($user) ? array('user' => $user) : array())); ?>
 
     <article class="doc">
-      <h1>Documentation</h1>
+      <h1><?php echo __('Documentation') ?></h1>
       <section>
       <?php echo $content ?>
       </section>
