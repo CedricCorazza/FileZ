@@ -1,3 +1,9 @@
+# Upload size: the authoritative limits are the PHP ones (post_max_size and
+# upload_max_filesize), set per installation. Do not cap the request body
+# here: a LimitRequestBody inherited from the server or another vhost would
+# reject large uploads with 413 before PHP ever sees them.
+LimitRequestBody 0
+
 <IfModule mod_rewrite.c>
   Options +FollowSymlinks
   Options +Indexes
