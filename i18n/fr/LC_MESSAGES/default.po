@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: filez-2.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2011-05-09 14:52+0100\n"
-"PO-Revision-Date: 2026-12-22 20:32+0100\n"
+"PO-Revision-Date: 2026-12-23 19:21+0100\n"
 "Last-Translator: Cédric CORAZZA <cedric.corazza@wanadoo.fr>\n"
 "Language-Team: Arnaud Didry <arnaud.didry@univ-avignon.fr>\n"
 "Language: fr_FR\n"
@@ -13,68 +13,68 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __r;__;__p\n"
-"X-Poedit-Basepath: /home/marcelf/filez\n"
+"X-Poedit-Basepath: /home/cedric/GIT/filez\n"
 "X-Generator: Poedit 3.6\n"
-"X-Poedit-SearchPath-0: /home/marcelf/filez\n"
+"X-Poedit-SearchPath-0: /home/cedric/GIT/filez\n"
 
-#: /home/marcelf/filez/app/models/User.php:111
+#: /home/cedric/GIT/filez/app/models/User.php:111
 msgid "\"%s%\" is not a valid email."
 msgstr "« %s% » n'est pas une adresse électronique valide."
 
-#: /home/marcelf/filez/app/models/User.php:114
+#: /home/cedric/GIT/filez/app/models/User.php:114
 msgid "The username should not be blank"
 msgstr "Le nom d'utilisateur ne doit pas être vide"
 
-#: /home/marcelf/filez/app/models/User.php:117
+#: /home/cedric/GIT/filez/app/models/User.php:117
 msgid "The password is too short."
 msgstr "Le mot de passe est trop court."
 
-#: /home/marcelf/filez/app/models/User.php:121
+#: /home/cedric/GIT/filez/app/models/User.php:121
 msgid "This username is already used."
 msgstr "Ce nom d'utilisateur est déjà utilisé."
 
-#: /home/marcelf/filez/app/models/User.php:124
+#: /home/cedric/GIT/filez/app/models/User.php:124
 msgid "This email is already used."
 msgstr "Cette adresse électronique est déjà utilisée."
 
-#: /home/marcelf/filez/app/models/User.php:129
+#: /home/cedric/GIT/filez/app/models/User.php:129
 msgid "This username belongs to another user."
 msgstr "Ce nom d'utilisateur est déjà utilisé."
 
-#: /home/marcelf/filez/app/models/User.php:133
+#: /home/cedric/GIT/filez/app/models/User.php:133
 msgid "This email belongs to another user."
 msgstr "Cette adresse électronique est déjà utilisée."
 
-#: /home/marcelf/filez/app/models/File.php:149
-#: /home/marcelf/filez/app/models/DbTable/File.php:249
+#: /home/cedric/GIT/filez/app/models/File.php:149
+#: /home/cedric/GIT/filez/app/models/DbTable/File.php:249
 msgid "B"
 msgstr "octets"
 
-#: /home/marcelf/filez/app/models/File.php:149
-#: /home/marcelf/filez/app/models/DbTable/File.php:249
+#: /home/cedric/GIT/filez/app/models/File.php:149
+#: /home/cedric/GIT/filez/app/models/DbTable/File.php:249
 msgid "KB"
 msgstr "Ko"
 
-#: /home/marcelf/filez/app/models/File.php:149
-#: /home/marcelf/filez/app/models/DbTable/File.php:249
+#: /home/cedric/GIT/filez/app/models/File.php:149
+#: /home/cedric/GIT/filez/app/models/DbTable/File.php:249
 msgid "MB"
 msgstr "Mo"
 
-#: /home/marcelf/filez/app/models/File.php:149
-#: /home/marcelf/filez/app/models/DbTable/File.php:249
+#: /home/cedric/GIT/filez/app/models/File.php:149
+#: /home/cedric/GIT/filez/app/models/DbTable/File.php:249
 msgid "GB"
 msgstr "Go"
 
-#: /home/marcelf/filez/app/models/File.php:149
-#: /home/marcelf/filez/app/models/DbTable/File.php:249
+#: /home/cedric/GIT/filez/app/models/File.php:149
+#: /home/cedric/GIT/filez/app/models/DbTable/File.php:249
 msgid "TB"
 msgstr "To"
 
-#: /home/marcelf/filez/app/controllers/Admin.php:95
+#: /home/cedric/GIT/filez/app/controllers/Admin.php:95
 msgid "[FileZ] Your file \"%file_name%\" is going to be deleted"
 msgstr "[FileZ] Votre fichier « %file_name% » va prochainement être supprimé"
 
-#: /home/marcelf/filez/app/controllers/Admin.php:97
+#: /home/cedric/GIT/filez/app/controllers/Admin.php:97
 msgid "email_delete_notif (%file_name%, %file_url%, %filez_url%, %available_until%)"
 msgstr ""
 "Bonjour,\n"
@@ -87,11 +87,11 @@ msgstr ""
 "\n"
 "-----NE RÉPONDEZ PAS À CE MESSAGE ! Il a été généré automatiquement, votre réponse n'aboutirait pas !"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:157
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:157
 msgid "[FileZ] \"%file_name%\" uploaded successfuly"
 msgstr "[Filez] Votre fichier « %file_name% » a été déposé avec succès"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:159
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:159
 msgid "email_upload_success (%file_name%, %file_url%, %filez_url%, %available_from%, %available_until%)"
 msgstr ""
 "Bonjour,\n"
@@ -106,72 +106,72 @@ msgstr ""
 "\n"
 "-----NE RÉPONDEZ PAS À CE MESSAGE ! Il a été généré automatiquement, votre réponse n'aboutirait pas !"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:237
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:237
 msgid "The file was successfuly uploaded"
 msgstr "Le fichier a été déposé avec succès"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:254
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:254
 msgid "An error occured while uploading the file."
 msgstr "Une erreur s'est produite pendant le dépôt du fichier."
 
-#: /home/marcelf/filez/app/controllers/Upload.php:271
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:271
 msgid "The uploaded file exceeds the max file size."
 msgstr "La taille du fichier dépasse la taille maximale.."
 
-#: /home/marcelf/filez/app/controllers/Upload.php:276
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:276
 msgid "The uploaded file was only partially uploaded."
 msgstr "Le fichier n'a été que partiellement déposé."
 
-#: /home/marcelf/filez/app/controllers/Upload.php:280
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:280
 msgid "No file was uploaded."
 msgstr "Aucun fichier n'a été déposé"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:283
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:283
 msgid "You exceeded your disk space quota (%space%)."
 msgstr "Vous avez dépassé votre quota disque (%space%)."
 
-#: /home/marcelf/filez/app/controllers/Upload.php:309
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:309
 msgid "No file was uploaded"
 msgstr "Aucun fichier n'a été déposé"
 
-#: /home/marcelf/filez/app/controllers/Upload.php:318
+#: /home/cedric/GIT/filez/app/controllers/Upload.php:318
 msgid "A virus was found in the file."
 msgstr "Un virus a été trouvé dans ce fichier."
 
-#: /home/marcelf/filez/app/controllers/Help.php:54
+#: /home/cedric/GIT/filez/app/controllers/Help.php:54
 msgid "This documentation does not exist"
 msgstr "Cette documentation n'existe pas"
 
-#: /home/marcelf/filez/app/controllers/Auth.php:55
+#: /home/cedric/GIT/filez/app/controllers/Auth.php:55
 msgid "Wrong username or password"
 msgstr "Nom d'utilisateur ou mot de passe incorrect"
 
-#: /home/marcelf/filez/app/controllers/File.php:79
+#: /home/cedric/GIT/filez/app/controllers/File.php:79
 msgid "Lifetime extended"
 msgstr "Durée de vie prolongée"
 
-#: /home/marcelf/filez/app/controllers/File.php:83
+#: /home/cedric/GIT/filez/app/controllers/File.php:83
 msgid "You can't extend a file lifetime more than %x% times"
 msgstr "Vous ne pouvez pas augmenter la durée de vie d'un fichier plus de %x% fois"
 
-#: /home/marcelf/filez/app/controllers/File.php:106
-#: /home/marcelf/filez/app/controllers/File.php:239
+#: /home/cedric/GIT/filez/app/controllers/File.php:106
+#: /home/cedric/GIT/filez/app/controllers/File.php:239
 msgid "There is no file for this code"
 msgstr "Aucun fichier n'existe pour ce code"
 
-#: /home/marcelf/filez/app/controllers/File.php:140
+#: /home/cedric/GIT/filez/app/controllers/File.php:140
 msgid "File deleted."
 msgstr "Fichier supprimé"
 
-#: /home/marcelf/filez/app/controllers/File.php:229
+#: /home/cedric/GIT/filez/app/controllers/File.php:229
 msgid "This file does not exist or has already been deleted"
 msgstr "Ce fichier n'existe pas ou a déjà été supprimé"
 
-#: /home/marcelf/filez/app/controllers/File.php:170
+#: /home/cedric/GIT/filez/app/controllers/File.php:170
 msgid "[FileZ] \"%sender%\" wants to share a file with you"
-msgstr "[FileZ] « %sender% » souhaite partager un fichier avec vous"
+msgstr "[FileZ] %sender% souhaite partager un fichier avec vous"
 
-#: /home/marcelf/filez/app/controllers/File.php:172
+#: /home/cedric/GIT/filez/app/controllers/File.php:172
 msgid "email_share_file (%file_name%, %file_url%, %sender%, %msg%)"
 msgstr ""
 "Bonjour,\n"
@@ -182,436 +182,415 @@ msgstr ""
 "\n"
 "%msg%"
 
-#: /home/marcelf/filez/app/controllers/File.php:192
+#: /home/cedric/GIT/filez/app/controllers/File.php:192
 msgid "Email address \"%email%\" is incorrect, please correct it."
 msgstr "L'adresse électronique « %email% » est incorrecte, veuillez la corriger."
 
-#: /home/marcelf/filez/app/controllers/File.php:204
+#: /home/cedric/GIT/filez/app/controllers/File.php:204
 msgid "An error occured during email submission. Please try again."
 msgstr "Une erreur est survenue pendant l'envoi du courriel. Veuillez réessayer."
 
-#: /home/marcelf/filez/app/controllers/File.php:252
+#: /home/cedric/GIT/filez/app/controllers/File.php:252
 msgid "File is not available for download"
 msgstr "Le fichier n'est pas disponible au téléchargement"
 
-#: /home/marcelf/filez/app/controllers/File.php:255
+#: /home/cedric/GIT/filez/app/controllers/File.php:255
 msgid "Incorrect password"
 msgstr "Mot de passe incorrect"
 
-#: /home/marcelf/filez/app/controllers/File.php:291
+#: /home/cedric/GIT/filez/app/controllers/File.php:291
 msgid "You are not the owner of the file"
 msgstr "Vous n'êtes pas le propriétaire du fichier"
 
-#: /home/marcelf/filez/app/views/file/index.php:1
+#: /home/cedric/GIT/filez/app/views/file/index.php:1
 msgid "Manage files"
 msgstr "Gérer les fichiers"
 
-#: /home/marcelf/filez/app/views/file/index.php:7
-#: /home/marcelf/filez/app/views/user/index.php:9
-#: /home/marcelf/filez/app/views/user/show.php:13
+#: /home/cedric/GIT/filez/app/views/file/index.php:7
+#: /home/cedric/GIT/filez/app/views/user/index.php:9
+#: /home/cedric/GIT/filez/app/views/user/show.php:13
 msgid "Name"
 msgstr "Nom"
 
-#: /home/marcelf/filez/app/views/user/index.php:14
+#: /home/cedric/GIT/filez/app/views/user/index.php:14
 msgid "Max size of data"
 msgstr "Quota max"
 
-#: /home/marcelf/filez/app/views/file/index.php:8
+#: /home/cedric/GIT/filez/app/views/file/index.php:8
 msgid "Author"
 msgstr "Auteur"
 
-#: /home/marcelf/filez/app/views/file/index.php:9
-#: /home/marcelf/filez/app/views/user/show.php:14
+#: /home/cedric/GIT/filez/app/views/file/index.php:9
+#: /home/cedric/GIT/filez/app/views/user/show.php:14
 msgid "Availability"
 msgstr "Disponibilité"
 
-#: /home/marcelf/filez/app/views/file/index.php:10
-#: /home/marcelf/filez/app/views/user/show.php:15
+#: /home/cedric/GIT/filez/app/views/file/index.php:10
+#: /home/cedric/GIT/filez/app/views/user/show.php:15
 msgid "Size"
 msgstr "Taille"
 
-#: /home/marcelf/filez/app/views/file/index.php:11
-#: /home/marcelf/filez/app/views/user/show.php:16
+#: /home/cedric/GIT/filez/app/views/file/index.php:11
+#: /home/cedric/GIT/filez/app/views/user/show.php:16
 msgid "DL count"
 msgstr "Nombre de Téléchargements"
 
-#: /home/marcelf/filez/app/views/file/index.php:12
-#: /home/marcelf/filez/app/views/user/index.php:15
-#: /home/marcelf/filez/app/views/user/show.php:17
+#: /home/cedric/GIT/filez/app/views/file/index.php:12
+#: /home/cedric/GIT/filez/app/views/user/index.php:15
+#: /home/cedric/GIT/filez/app/views/user/show.php:17
 msgid "Actions"
 msgstr "Actions"
 
-#: /home/marcelf/filez/app/views/file/index.php:23
-#: /home/marcelf/filez/app/views/user/show.php:23
+#: /home/cedric/GIT/filez/app/views/file/index.php:23
+#: /home/cedric/GIT/filez/app/views/user/show.php:23
 msgid "from %from% to %to%"
 msgstr "du %from% au %to%"
 
-#: /home/marcelf/filez/app/views/file/index.php:31
-#: /home/marcelf/filez/app/views/main/_file_row.php:41
-#: /home/marcelf/filez/app/views/main/_file_row.php:42
-#: /home/marcelf/filez/app/views/user/index.php:40
-#: /home/marcelf/filez/app/views/user/show.php:31
+#: /home/cedric/GIT/filez/app/views/file/index.php:31
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:41
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:42
+#: /home/cedric/GIT/filez/app/views/user/index.php:40
+#: /home/cedric/GIT/filez/app/views/user/show.php:31
 msgid "Delete"
 msgstr "Supprimer"
 
-#: /home/marcelf/filez/app/views/file/preview.php:18
+#: /home/cedric/GIT/filez/app/views/file/preview.php:18
 msgid "Available from %available_from% to %available_until%"
-msgstr "Disponible du  %available_from% au %available_until%"
+msgstr "Disponible du %available_from% au %available_until%"
 
-#: /home/marcelf/filez/app/views/file/preview.php:25
+#: /home/cedric/GIT/filez/app/views/file/preview.php:25
 msgid "Uploaded by"
 msgstr "Déposé par"
 
-#: /home/marcelf/filez/app/views/file/preview.php:29
-#: /home/marcelf/filez/app/views/main/index.php:29
+#: /home/cedric/GIT/filez/app/views/file/preview.php:29
+#: /home/cedric/GIT/filez/app/views/main/index.php:29
 msgid "Comments"
 msgstr "Commentaire"
 
-#: /home/marcelf/filez/app/views/file/preview.php:38
-#: /home/marcelf/filez/app/views/file/preview.php:63
+#: /home/cedric/GIT/filez/app/views/file/preview.php:38
+#: /home/cedric/GIT/filez/app/views/file/preview.php:63
 msgid "Download"
 msgstr "Télécharger"
 
-#: /home/marcelf/filez/app/views/file/preview.php:43
+#: /home/cedric/GIT/filez/app/views/file/preview.php:43
 msgid "Your download will start shortly..."
 msgstr "Votre téléchargement devrait démarrer automatiquement..."
 
-#: /home/marcelf/filez/app/views/file/preview.php:45
+#: /home/cedric/GIT/filez/app/views/file/preview.php:45
 msgid "If not, click here"
 msgstr "Si ce n'est pas le cas, cliquez ici"
 
-#: /home/marcelf/filez/app/views/file/preview.php:60
+#: /home/cedric/GIT/filez/app/views/file/preview.php:60
 msgid "You need a password to download this file"
 msgstr "Vous devez saisir un mot de passe pour pouvoir télécharger ce fichier"
 
-#: /home/marcelf/filez/app/views/file/preview.php:67
+#: /home/cedric/GIT/filez/app/views/file/preview.php:67
 #, fuzzy
 msgid "The file is not available yet"
 msgstr "Le fichier n'est pas encore disponible au téléchargement"
 
-#: /home/marcelf/filez/app/views/file/_mailForm.php:4
+#: /home/cedric/GIT/filez/app/views/file/_mailForm.php:4
 msgid "Email addresses (space separated)"
 msgstr "Adresses électroniques (séparées par des espaces)"
 
-#: /home/marcelf/filez/app/views/file/_mailForm.php:8
+#: /home/cedric/GIT/filez/app/views/file/_mailForm.php:8
 msgid "Message (file url will automatically be added)"
 msgstr "Message (l'adresse de téléchargement du fichier sera automatiquement ajoutée)"
 
-#: /home/marcelf/filez/app/views/file/_mailForm.php:12
-#: /home/marcelf/filez/app/views/main/index.php:109
+#: /home/cedric/GIT/filez/app/views/file/_mailForm.php:12
+#: /home/cedric/GIT/filez/app/views/main/index.php:109
 msgid "You can download the file I uploaded here"
 msgstr "Vous pouvez télécharger le fichier que j'ai déposé ici"
 
-#: /home/marcelf/filez/app/views/file/_mailForm.php:14
+#: /home/cedric/GIT/filez/app/views/file/_mailForm.php:14
 msgid "Open in my email client"
 msgstr "Ouvrir dans ma messagerie"
 
-#: /home/marcelf/filez/app/views/file/_mailForm.php:18
+#: /home/cedric/GIT/filez/app/views/file/_mailForm.php:18
 msgid "Send"
-msgstr "Déposer"
+msgstr "Envoyer"
 
-#: /home/marcelf/filez/app/views/main/index.php:2
-#: /home/marcelf/filez/app/views/main/index.php:123
+#: /home/cedric/GIT/filez/app/views/main/index.php:2
+#: /home/cedric/GIT/filez/app/views/main/index.php:123
 msgid "Upload a new file"
 msgstr "Déposer un nouveau fichier"
 
-#: /home/marcelf/filez/app/views/main/index.php:7
+#: /home/cedric/GIT/filez/app/views/main/index.php:7
 msgid "File (Max size: %size%)"
 msgstr "Fichier (taille maximale : %size%)"
 
-#: /home/marcelf/filez/app/views/main/index.php:9
+#: /home/cedric/GIT/filez/app/views/main/index.php:9
 msgid "File"
 msgstr "Fichier"
 
-#: /home/marcelf/filez/app/views/main/index.php:13
+#: /home/cedric/GIT/filez/app/views/main/index.php:13
 msgid "Lifetime"
 msgstr "Durée"
 
-#: /home/marcelf/filez/app/views/main/index.php:14
+#: /home/cedric/GIT/filez/app/views/main/index.php:14
 msgid "Select a lifetime"
 msgstr "Sélectionnez une durée de vie du fichier"
 
-#: /home/marcelf/filez/app/views/main/index.php:19
+#: /home/cedric/GIT/filez/app/views/main/index.php:19
 msgid "%n% days"
 msgstr "%n% jours"
 
-#: /home/marcelf/filez/app/views/main/index.php:19
+#: /home/cedric/GIT/filez/app/views/main/index.php:19
 msgid "%n% day"
 msgstr "%n% jour"
 
-#: /home/marcelf/filez/app/views/main/index.php:25
+#: /home/cedric/GIT/filez/app/views/main/index.php:25
 msgid "Starts from"
 msgstr "Début"
 
-#: /home/marcelf/filez/app/views/main/index.php:26
+#: /home/cedric/GIT/filez/app/views/main/index.php:26
 msgid "Select a starting date"
 msgstr "Sélectionner une date de début"
 
-#: /home/marcelf/filez/app/views/main/index.php:30
+#: /home/cedric/GIT/filez/app/views/main/index.php:30
 msgid "Add a comment (optional)"
 msgstr "Ajouter un commentaire (facultatif)"
 
-#: /home/marcelf/filez/app/views/main/index.php:35
+#: /home/cedric/GIT/filez/app/views/main/index.php:35
 msgid "Send me email notifications when the file is uploaded and before it will be deleted"
 msgstr "M'envoyer des courriels de notification lorsque le fichier va être supprimé"
 
-#: /home/marcelf/filez/app/views/main/index.php:36
+#: /home/cedric/GIT/filez/app/views/main/index.php:36
 msgid "Send me email notifications"
 msgstr "M'envoyer des courriels de notification"
 
-#: /home/marcelf/filez/app/views/main/index.php:41
+#: /home/cedric/GIT/filez/app/views/main/index.php:41
 msgid "Ask a password to people who will download your file"
 msgstr "Utiliser un mot de passe pour protéger le téléchargement du fichier"
 
-#: /home/marcelf/filez/app/views/main/index.php:42
+#: /home/cedric/GIT/filez/app/views/main/index.php:42
 msgid "Use a password to download"
 msgstr "Utiliser un mot de passe"
 
-#: /home/marcelf/filez/app/views/main/index.php:48
+#: /home/cedric/GIT/filez/app/views/main/index.php:48
 msgid "Upload"
-msgstr "Déposer"
+msgstr "Envoyer"
 
-#: /home/marcelf/filez/app/views/main/index.php:55
+#: /home/cedric/GIT/filez/app/views/main/index.php:55
 msgid "Uploaded files"
 msgstr "Fichiers déposés"
 
-#: /home/marcelf/filez/app/views/main/index.php:67
+#: /home/cedric/GIT/filez/app/views/main/index.php:67
 msgid "Give this link to the person you want to share this file with"
 msgstr "Donner cette adresse aux personnes avec qui partager le fichier"
 
-#: /home/marcelf/filez/app/views/main/index.php:69
+#: /home/cedric/GIT/filez/app/views/main/index.php:69
 msgid "or share using"
 msgstr "ou le partager en utilisant"
 
-#: /home/marcelf/filez/app/views/main/index.php:72
+#: /home/cedric/GIT/filez/app/views/main/index.php:72
 msgid "your email"
 msgstr "votre messagerie"
 
-#: /home/marcelf/filez/app/views/main/index.php:75
+#: /home/cedric/GIT/filez/app/views/main/index.php:75
 msgid "Facebook"
 msgstr "Facebook"
 
-#: /home/marcelf/filez/app/views/main/index.php:78
+#: /home/cedric/GIT/filez/app/views/main/index.php:78
 msgid "Twitter"
 msgstr "Twitter"
 
-#: /home/marcelf/filez/app/views/main/index.php:105
+#: /home/cedric/GIT/filez/app/views/main/index.php:105
 msgid "Are you sure to delete this file ?"
 msgstr "Voulez-vous vraiment supprimer ce fichier ?"
 
-#: /home/marcelf/filez/app/views/main/index.php:106
+#: /home/cedric/GIT/filez/app/views/main/index.php:106
 msgid "Unknown error"
 msgstr "Erreur inconnue"
 
-#: /home/marcelf/filez/app/views/main/index.php:107
+#: /home/cedric/GIT/filez/app/views/main/index.php:107
 msgid "An unknown error hapenned while uploading the file"
 msgstr "Une erreur inconnue est survenue pendant le dépôt du fichier."
 
-#: /home/marcelf/filez/app/views/main/index.php:108
+#: /home/cedric/GIT/filez/app/views/main/index.php:108
 msgid "Cancel"
 msgstr "Annuler"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:15
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:15
 msgid "Share"
 msgstr "Partager"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:21
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:21
 msgid "Available from %from% to %to%"
 msgstr "Disponible du %from% au %to%"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:28
-#: /home/marcelf/filez/app/views/main/_file_row.php:29
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:28
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:29
 msgid "Extend one more day"
 msgstr "Rendre disponible un jour de plus"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:34
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:34
 msgid "Never downloaded"
 msgstr "Jamais téléchargé"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:35
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:35
 msgid "Downloaded once"
 msgstr "Téléchargé une fois"
 
-#: /home/marcelf/filez/app/views/main/_file_row.php:36
+#: /home/cedric/GIT/filez/app/views/main/_file_row.php:36
 msgid "Download %x% times"
 msgstr "Téléchargé %x% fois"
 
-#: /home/marcelf/filez/app/views/auth/loginForm.php:5
-#: /home/marcelf/filez/app/views/user/create.php:5
-#: /home/marcelf/filez/app/views/user/create.php:6
-#: /home/marcelf/filez/app/views/user/index.php:10
-#: /home/marcelf/filez/app/views/user/edit.php:5
-#: /home/marcelf/filez/app/views/user/edit.php:6
+#: /home/cedric/GIT/filez/app/views/auth/loginForm.php:5
+#: /home/cedric/GIT/filez/app/views/user/create.php:5
+#: /home/cedric/GIT/filez/app/views/user/create.php:6
+#: /home/cedric/GIT/filez/app/views/user/index.php:10
+#: /home/cedric/GIT/filez/app/views/user/edit.php:5
+#: /home/cedric/GIT/filez/app/views/user/edit.php:6
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: /home/marcelf/filez/app/views/auth/loginForm.php:9
-#: /home/marcelf/filez/app/views/user/create.php:7
-#: /home/marcelf/filez/app/views/user/edit.php:7
+#: /home/cedric/GIT/filez/app/views/auth/loginForm.php:9
+#: /home/cedric/GIT/filez/app/views/user/create.php:7
+#: /home/cedric/GIT/filez/app/views/user/edit.php:7
 msgid "Password"
 msgstr "Mot de passe"
 
-#: /home/marcelf/filez/app/views/auth/loginForm.php:13
+#: /home/cedric/GIT/filez/app/views/auth/loginForm.php:13
 msgid "Log me in"
 msgstr "Me connecter"
 
-#: /home/marcelf/filez/app/views/user/create.php:1
-#: /home/marcelf/filez/app/views/user/index.php:5
+#: /home/cedric/GIT/filez/app/views/user/create.php:1
+#: /home/cedric/GIT/filez/app/views/user/index.php:5
 msgid "Create a new user"
 msgstr "Créer un nouvel utilisateur"
 
-#: /home/marcelf/filez/app/views/user/create.php:11
-#: /home/marcelf/filez/app/views/user/create.php:12
-#: /home/marcelf/filez/app/views/user/show.php:7
-#: /home/marcelf/filez/app/views/user/edit.php:11
+#: /home/cedric/GIT/filez/app/views/user/create.php:11
+#: /home/cedric/GIT/filez/app/views/user/create.php:12
+#: /home/cedric/GIT/filez/app/views/user/show.php:7
+#: /home/cedric/GIT/filez/app/views/user/edit.php:11
 msgid "Email"
 msgstr "Envoyer par courriel"
 
-#: /home/marcelf/filez/app/views/user/create.php:18
-#: /home/marcelf/filez/app/views/user/edit.php:18
+#: /home/cedric/GIT/filez/app/views/user/create.php:18
+#: /home/cedric/GIT/filez/app/views/user/edit.php:18
 msgid "This user can administrate FileZ"
 msgstr "Cet utilisateur peut administrer FileZ"
 
-#: /home/marcelf/filez/app/views/user/create.php:19
-#: /home/marcelf/filez/app/views/user/edit.php:19
+#: /home/cedric/GIT/filez/app/views/user/create.php:19
+#: /home/cedric/GIT/filez/app/views/user/edit.php:19
 msgid "Admin"
 msgstr "Administrateur"
 
-#: /home/marcelf/filez/app/views/user/create.php:24
-#: /home/marcelf/filez/app/views/user/create.php:25
-#: /home/marcelf/filez/app/views/user/edit.php:24
-#: /home/marcelf/filez/app/views/user/edit.php:25
+#: /home/cedric/GIT/filez/app/views/user/create.php:24
+#: /home/cedric/GIT/filez/app/views/user/create.php:25
+#: /home/cedric/GIT/filez/app/views/user/edit.php:24
+#: /home/cedric/GIT/filez/app/views/user/edit.php:25
 msgid "Firstname"
 msgstr "Prénom"
 
-#: /home/marcelf/filez/app/views/user/create.php:28
-#: /home/marcelf/filez/app/views/user/create.php:29
-#: /home/marcelf/filez/app/views/user/edit.php:28
-#: /home/marcelf/filez/app/views/user/edit.php:29
+#: /home/cedric/GIT/filez/app/views/user/create.php:28
+#: /home/cedric/GIT/filez/app/views/user/create.php:29
+#: /home/cedric/GIT/filez/app/views/user/edit.php:28
+#: /home/cedric/GIT/filez/app/views/user/edit.php:29
 msgid "Lastname"
 msgstr "Nom"
 
-#: /home/marcelf/filez/app/views/user/create.php:32
+#: /home/cedric/GIT/filez/app/views/user/create.php:32
 msgid "Create"
 msgstr "Créer"
 
-#: /home/marcelf/filez/app/views/user/index.php:1
+#: /home/cedric/GIT/filez/app/views/user/index.php:1
 msgid "Manage users"
 msgstr "Gérer les utilisateurs"
 
-#: /home/marcelf/filez/app/views/user/index.php:11
+#: /home/cedric/GIT/filez/app/views/user/index.php:11
 msgid "Role"
 msgstr "Rôle"
 
-#: /home/marcelf/filez/app/views/user/index.php:12
+#: /home/cedric/GIT/filez/app/views/user/index.php:12
 msgid "File count"
 msgstr "Nb de fichiers"
 
-#: /home/marcelf/filez/app/views/user/index.php:13
+#: /home/cedric/GIT/filez/app/views/user/index.php:13
 msgid "Disk usage"
 msgstr "Espace disque"
 
-#: /home/marcelf/filez/app/views/user/index.php:14
+#: /home/cedric/GIT/filez/app/views/user/index.php:14
 msgid "Expired files"
 msgstr "Fichiers expirés"
 
-#: /home/marcelf/filez/app/views/user/index.php:22
+#: /home/cedric/GIT/filez/app/views/user/index.php:22
 msgid "admin"
 msgstr "admin"
 
-#: /home/marcelf/filez/app/views/user/index.php:35
-#: /home/marcelf/filez/app/views/user/show.php:3
+#: /home/cedric/GIT/filez/app/views/user/index.php:35
+#: /home/cedric/GIT/filez/app/views/user/show.php:3
 msgid "Edit"
 msgstr "Modifier"
 
-#: /home/marcelf/filez/app/views/user/index.php:38
+#: /home/cedric/GIT/filez/app/views/user/index.php:38
 msgid "Are you sure you want to delete the user \"%displayname%\" (%username%)"
 msgstr "Voulez-vous vraiment supprimer l'utilisateur « %displayname% » (%username%) ?"
 
-#: /home/marcelf/filez/app/views/user/show.php:8
+#: /home/cedric/GIT/filez/app/views/user/show.php:8
 msgid "Account created"
 msgstr "Compte créé"
 
-#: /home/marcelf/filez/app/views/user/show.php:9
+#: /home/cedric/GIT/filez/app/views/user/show.php:9
 msgid "Administrator ?"
 msgstr "Administrateur"
 
-#: /home/marcelf/filez/app/views/user/show.php:9
+#: /home/cedric/GIT/filez/app/views/user/show.php:9
 msgid "yes"
 msgstr "oui"
 
-#: /home/marcelf/filez/app/views/user/show.php:9
+#: /home/cedric/GIT/filez/app/views/user/show.php:9
 msgid "no"
 msgstr "non"
 
-#: /home/marcelf/filez/app/views/user/edit.php:1
+#: /home/cedric/GIT/filez/app/views/user/edit.php:1
 msgid "Edit user"
 msgstr "Modifier l'utilisateur "
 
-#: /home/marcelf/filez/app/views/user/edit.php:12
+#: /home/cedric/GIT/filez/app/views/user/edit.php:12
 msgid "email"
 msgstr "adresse électronique"
 
-#: /home/marcelf/filez/app/views/user/edit.php:32
+#: /home/cedric/GIT/filez/app/views/user/edit.php:32
 msgid "Update"
 msgstr "Modifier"
 
-#: /home/marcelf/filez/app/views/layout/_footer.php:11
+#: /home/cedric/GIT/filez/app/views/layout/_footer.php:11
 msgid "Using %space% of %quota%"
 msgstr "%space% utilisés sur %quota%"
 
-#: /home/marcelf/filez/app/views/layout/_footer.php:19
+#: /home/cedric/GIT/filez/app/views/layout/_footer.php:19
 msgid "Find help"
 msgstr "Aide"
 
-#: /home/marcelf/filez/app/views/layout/_footer.php:22
+#: /home/cedric/GIT/filez/app/views/layout/_footer.php:22
 msgid "Report a bug"
 msgstr "Signaler un bogue"
 
-#: /home/marcelf/filez/app/views/layout/_footer.php:27
+#: /home/cedric/GIT/filez/app/views/layout/_footer.php:27
 msgid "A free software from the University of Avignon"
 msgstr "Un logiciel libre de l'Université d'Avignon et des Pays de Vaucluse"
 
-#: /home/marcelf/filez/app/views/layout/_header.php:13
+#: /home/cedric/GIT/filez/app/views/layout/_header.php:13
 msgid "Share files for a limited time"
 msgstr "Distribuez vos fichiers pour une durée limitée"
 
-#: /home/marcelf/filez/app/views/layout/_header.php:27
+#: /home/cedric/GIT/filez/app/views/layout/_header.php:27
 msgid "Administration"
 msgstr "Administration"
 
-#: /home/marcelf/filez/app/views/layout/_header.php:30
+#: /home/cedric/GIT/filez/app/views/layout/_header.php:30
 msgid "Log out"
 msgstr "Me déconnecter"
 
-#: /home/marcelf/filez/lib/fz_limonade.php:83
+#: /home/cedric/GIT/filez/lib/fz_limonade.php:83
 msgid "Page not found"
 msgstr "Page non trouvée"
 
-#: /home/marcelf/filez/lib/Fz/Controller.php:47
+#: /home/cedric/GIT/filez/lib/Fz/Controller.php:47
 msgid "This page is secured"
 msgstr "Cette page est sécurisée"
-
-#~ msgid "Send by email"
-#~ msgstr "Envoyer par email"
-
-#~ msgid "Details"
-#~ msgstr "Détails"
-
-#~ msgid "Your file was uploaded successfuly."
-#~ msgstr "Votre fichier correctement a été envoyé."
-
-#~ msgid "There is no error, the file uploaded with success."
-#~ msgstr "Il n'y a pas d'erreurs, le fichier a correctement été envoyé."
-
-#~ msgid "Missing a temporary folder."
-#~ msgstr "Répertoire temporaire manquant"
-
-#~ msgid "Failed to write file to disk."
-#~ msgstr "Impossible d'écrire le fichier sur le disque."
-
-#~ msgid "File upload stopped by extension."
-#~ msgstr "Envoi stoppé pour cause d'extension non autorisée."
 
 #: app/views/layout/admin.html.php:38
 msgid "Dashboard"
@@ -647,7 +626,7 @@ msgstr "Non, retourner à la page précédente"
 
 #: app/views/user/show.php:5
 msgid "Email:"
-msgstr "Email :"
+msgstr "Adresse électronique :"
 
 #: app/views/user/show.php:7
 msgid "Account created:"
@@ -683,7 +662,7 @@ msgstr "Une erreur est survenue pendant l'analyse. Veuillez contacter l'administ
 
 #: app/views/file/email.php:3
 msgid "Send the file by email"
-msgstr "Envoyer le fichier par email"
+msgstr "Envoyer le fichier par courriel"
 
 #: app/views/user/index.php:55
 msgid "Free space on the server: "
@@ -700,3 +679,24 @@ msgstr "Une erreur est survenue lors de la sauvegarde du nouveau quota"
 #: app/views/layout/doc.html.php:24
 msgid "Documentation"
 msgstr "Documentation"
+
+#~ msgid "Send by email"
+#~ msgstr "Envoyer par email"
+
+#~ msgid "Details"
+#~ msgstr "Détails"
+
+#~ msgid "Your file was uploaded successfuly."
+#~ msgstr "Votre fichier correctement a été envoyé."
+
+#~ msgid "There is no error, the file uploaded with success."
+#~ msgstr "Il n'y a pas d'erreurs, le fichier a correctement été envoyé."
+
+#~ msgid "Missing a temporary folder."
+#~ msgstr "Répertoire temporaire manquant"
+
+#~ msgid "Failed to write file to disk."
+#~ msgstr "Impossible d'écrire le fichier sur le disque."
+
+#~ msgid "File upload stopped by extension."
+#~ msgstr "Envoi stoppé pour cause d'extension non autorisée."
