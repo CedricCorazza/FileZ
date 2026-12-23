@@ -239,6 +239,9 @@ section.new-file ul#options {
 section.new-file ul#options li#option-use-password {
   display: block;
   margin-top: 0.6em;
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
 }
 section.new-file ul#options li + li {
   padding-left: 0.4em;
