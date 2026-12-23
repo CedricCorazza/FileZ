@@ -41,7 +41,7 @@
       <label for="use-password" title="<?php echo __('Ask a password to people who will download your file') ?>">
         <?php echo __('Use a password to download') ?>
       </label>
-      <input type="password" id="input-password" name="password" class="password" autocomplete="off" size="25"/>
+      <input type="password" id="input-password" name="password" class="password" autocomplete="off" size="20"/>
     </li>
   </ul>
   <div id="upload">

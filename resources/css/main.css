@@ -236,6 +236,10 @@ section.new-file div#upload-loading {
 section.new-file ul#options {
 		margin-top: 0.8em;
 }
+section.new-file ul#options li#option-use-password {
+  display: block;
+  margin-top: 0.6em;
+}
 section.new-file ul#options li + li {
   padding-left: 0.4em;
 	margin-left: 0.4em;
@@ -505,6 +509,10 @@ section#preview-file #comment {
 section#preview-file #download {
 	padding: 1.2em 0;
 	text-align: center;
+}
+section#preview-file form#download label {
+	display: block;
+	margin-bottom: 0.7em;
 }
 section#preview-file #download.image {
 	text-align: right;
