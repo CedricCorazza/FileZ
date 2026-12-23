@@ -126,12 +126,6 @@ $.fn.initFileActions = function () {
         modal.dialog ('open');
     });
 
-    $('a.delete', this).click (function (e) {
-        if (confirm (settings.messages.confirmDelete))
-            $('<form action="'+$(this).attr('href')+'" method="post"></form>').appendTo('body').submit();
-        e.preventDefault();
-    });
-
     $('a.extend', this).click (function (e) {
         e.preventDefault();
         var fileListItem = $(this).closest ('li.file');
