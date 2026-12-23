@@ -119,15 +119,14 @@ class App_Controller_File extends Fz_Controller {
      */
     public function deleteAction () {
         $this->secure ();
-        $user = $this->getUser ();
-        $file = $this->getFileOrHome ($user);
+        $file = $this->getFileOrHome ();
         $file->delete();
 
         if ($this->isXhrRequest())
             return json (array ('status' => 'success'));
         else {
             flash ('notification', __('File deleted.'));
-            $user->is_admin ? redirect_to ('/admin/files') : redirect_to ('/');
+            redirect_to ('/');
         }
     }
 
@@ -238,13 +237,11 @@ class App_Controller_File extends Fz_Controller {
      *
      * @return App_Model_File
      */
-    protected function getFileOrHome ($user = null) {
+    protected function getFileOrHome () {
         $file = Fz_Db::getTable('File')->findByHash (params ('file_hash'));
         if ($file === null) {
             flash ('notification', __('This file does not exist or has already been deleted'));
-            $user !== null && $user->is_admin
-                ? redirect_to ('/admin/files')
-                : redirect_to ('/');
+            redirect_to ('/');
         }
         return $file;
     }
