@@ -3,7 +3,7 @@
 <form action="" method="post" id="login-form">
   <p id="username">
     <label><?php echo __('Username') ?></label>
-    <input type="text" name="username" class="username" value="<?php echo $username ?>"/>
+    <input type="text" name="username" class="username" value="<?php echo h ($username, ENT_QUOTES) ?>"/>
   </p>
   <p id="password">
     <label><?php echo __('Password') ?></label>

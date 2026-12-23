@@ -339,7 +339,8 @@ var reloadUploadForm = function () {
  */
 var notifyError = function (msg) {
     $('.notif').remove();
-    $('<p class="notif error">'+msg+'</p>')
+    $('<p class="notif error"></p>')
+        .text (msg)
         .appendTo ($('header'))
         .configureNotification ();
 };
@@ -349,7 +350,8 @@ var notifyError = function (msg) {
  */
 var notify = function (msg) {
     $('.notif').remove();
-    $('<p class="notif ok">'+msg+'</p>')
+    $('<p class="notif ok"></p>')
+        .text (msg)
         .appendTo ($('header'))
         .configureNotification ();
 };

@@ -2,7 +2,7 @@
 
   <p>
     <label for="to"><?php echo __('Email addresses (space separated)') ?> :</label>
-    <input type="text" class="to" name="to" value="<?php echo params ('to') ?>"/>
+    <input type="text" class="to" name="to" value="<?php echo h (params ('to'), ENT_QUOTES) ?>"/>
   </p>
   <p>
     <label for="msg"><?php echo __('Message (file url will automatically be added)')?>:</label>

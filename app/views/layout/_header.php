@@ -26,7 +26,7 @@
         <?php if ( $fz_user->is_admin ): ?>
           <a href="<?php echo url_for ('/admin') ?>" title="<?php echo __('Administration') ?>"><?php echo __('Administration') ?></a> | 
        <?php endif ?>
-          <?php echo $fz_user->firstname ?> <?php echo $fz_user->lastname ?> |
+          <?php echo h ($fz_user->firstname, ENT_QUOTES) ?> <?php echo h ($fz_user->lastname, ENT_QUOTES) ?> |
           <a id="logout" href="<?php echo url_for ('/logout') ?>" title="<?php echo __('Log out') ?>">&nbsp;</a>
         </p>
       <?php endif ?>

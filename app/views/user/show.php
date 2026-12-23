@@ -1,4 +1,4 @@
-<h2><?php echo $user ?><?php if ($EditUserRight): ?>
+<h2><?php echo h ($user, ENT_QUOTES) ?><?php if ($EditUserRight): ?>
   <a class="awesome" href="<?php echo url_for ('/admin/users/'.$user->id.'/edit') ?>">
    <?php echo __('Edit') ?>
   </a>

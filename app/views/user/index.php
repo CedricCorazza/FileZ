@@ -89,7 +89,7 @@
         </td>
         <td><?php echo $diskUsage[$user_item->id] ?></td>
         <td id='<?php echo $user_item->id ?>'>
-            <span class='inputQuota'><?php echo substr($user_item->getQuota(),0,-1) ?></span>G
+            <span class='inputQuota'><?php echo h (substr ($user_item->getQuota (), 0, -1), ENT_QUOTES) ?></span>G
             <span class='editQuota link'><?php echo __('Edit') ?></span>
             <span class='saveQuota link' style='display: none;'><?php echo __('Save') ?></span>
         </td>
