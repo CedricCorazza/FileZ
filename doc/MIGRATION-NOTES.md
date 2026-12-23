@@ -134,7 +134,53 @@ utilisée pour les nouveaux mots de passe.
 Aucun changement : `scripts/cron.sh` (appel de `/admin/checkFiles`)
 reste valable tel quel.
 
-## 7. Problèmes connus non traités (code mort préexistant)
+## 7. Barre de progression des gros fichiers (extension `uploadprogress`)
+
+La barre de progression d'upload repose sur l'extension PECL
+`uploadprogress` (paquet Debian `php8.4-uploadprogress`), sélectionnée
+dans `config/filez.ini` par :
+
+    progress_monitor = "Fz_UploadMonitor_ProgressUpload"
+
+Bogue de la version 2.0.2 au-delà de 2 Gio : cette version déclare le
+compteur d'octets reçus en « int 32 bits signé ». Dès que le corps de la
+requête dépasse 2 Gio (2^31), la valeur devient négative, puis est étendue
+en un nombre gigantesque (ex. 18446744071566422796) dans le fichier
+d'état /tmp/upt_<id>.txt. FileZ renvoie cette valeur telle quelle et la
+barre affiche un pourcentage aberrant (barre qui repart à l'envers)
+pendant les dernières secondes du transfert, puis tout se termine
+normalement : en fin de versement l'extension supprime son fichier d'état,
+les sondages passent en 404 et le code JavaScript cesse de les suivre.
+Les fichiers de moins de 2 Gio ne sont pas concernés. La branche « master »
+de l'extension corrige ce bogue (« size_t » au lieu de « int ») mais aucune
+version publiée sur PECL ne l'intègre à ce jour.
+
+Deux parades, à appliquer ensemble :
+
+1. Correctif de fond (serveur) — recompiler l'extension avec la
+   correction amont :
+
+       cd /tmp
+       wget https://pecl.php.net/get/uploadprogress-2.0.2.tgz
+       tar xzf uploadprogress-2.0.2.tgz
+       sed -i 's/^    int read_bytes;/    size_t read_bytes;/' \
+           uploadprogress-2.0.2/uploadprogress.c
+       cd uploadprogress-2.0.2
+       phpize && ./configure && make && sudo make install
+       sudo systemctl reload apache2
+
+   Une future mise à jour du paquet Debian réinstallera la version
+   boguée : à revérifier après `apt upgrade`.
+
+2. Parade (code FileZ) — Fz_UploadMonitor_ProgressUpload::getProgress()
+   borne désormais « current » à « total » (la barre reste à 100 % au-delà
+   de 2 Gio au lieu d'afficher un pourcentage aberrant) et renvoie un
+   champ « done » — que le code JavaScript attend déjà (data.done == 1)
+   pour arrêter le sondage — fixé à 1 quand le versement est complet.
+   Avec le correctif serveur en place, le clamp ne se déclenche plus et
+   la barre reste exacte de bout en bout.
+
+## 8. Problèmes connus non traités (code mort préexistant)
 
 - La route `/admin/invitations` pointe vers `Admin::invitationsAction`
   qui n'existe pas dans le code d'origine (erreur fatale, déjà en PHP 5.6).
@@ -156,7 +202,7 @@ reste valable tel quel.
   s'affiche désormais.
 - À supprimer ou implémenter dans une évolution ultérieure.
 
-## 8. Recette effectuée en environnement de test
+## 9. Recette effectuée en environnement de test
 
 - Lint `php -l` PHP 8.4.29 sur les 542 fichiers PHP : 0 erreur
 - Démarrage de l'application (PHP 8.4.29) : installation, login, accueil,
