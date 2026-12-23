@@ -70,18 +70,27 @@ scripts manquants de `config/db/migrations/` puis met à jour `db_version`.
        | mariadb -u filez -p filez
    ```
 
-2. Ouvrir une page de l'application : la conversion s'exécute
-   (MyISAM → InnoDB, utf8 → utf8mb4, `password` varchar(255),
-   `created_by` bigint unsigned).
+2. Ouvrir une page de l'application : les migrations s'exécutent dans
+   l'ordre (MyISAM → InnoDB, utf8 → utf8mb4, `password` varchar(255),
+   `created_by` bigint unsigned, puis `fz_file.id` en DECIMAL(39,0)).
 
 3. Vérifier :
 
    ```sql
    SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES
     WHERE TABLE_SCHEMA='filez';            -- InnoDB partout
-   SELECT `key`, `value` FROM fz_info;     -- db_version = 2.1.0-5
+   SELECT `key`, `value` FROM fz_info;     -- db_version = 2.1.0-6
    SHOW COLUMNS FROM fz_user LIKE 'password';  -- varchar(255)
+   SHOW COLUMNS FROM fz_file LIKE 'id';        -- decimal(39,0) unsigned
    ```
+
+La migration `filez-2.1.0-6.sql` (prise en charge des hash jusqu'à
+25 caractères, plafond configurable via `min_hash_size` / `max_hash_size`
+de `config/filez.ini`) passe `fz_file.id` de BIGINT à DECIMAL(39,0) :
+un BIGINT ne peut représenter que 12 caractères de hash base 36,
+DECIMAL(39,0) en couvre 25. Les identifiants existants sont conservés.
+Elle s'exécute après la 2.1.0-5 ; sur une base déjà en `db_version`
+2.1.0-5, seule la 2.1.0-6 s'exécute.
 
 Migration manuelle possible (déconseillé : penser alors à mettre à jour
 `db_version` à la main, sinon l'application tentera de relancer les
@@ -89,13 +98,13 @@ migrations) :
 
 ```bash
 mariadb -u filez -p filez filez < config/db/migrations/filez-2.1.0-5.sql
+mariadb -u filez -p filez filez < config/db/migrations/filez-2.1.0-6.sql
 mariadb -u filez -p filez filez \
-  -e "UPDATE fz_info SET value='2.1.0-5' WHERE \`key\`='db_version';"
+  -e "UPDATE fz_info SET value='2.1.0-6' WHERE \`key\`='db_version';"
 ```
 
 La migration `filez-2.1.0-4.sql` d'origine (colonne `quota` NOT NULL
-DEFAULT '2G') doit être passée avant la 2.1.0-5 ; sur une base en
-`db_version` 2.1.0-4, seule la 2.1.0-5 s'exécute.
+DEFAULT '2G') doit être passée avant la 2.1.0-5.
 
 ### Cas 2 : installation fraîche (sans données)
 
@@ -104,9 +113,10 @@ mariadb -u filez -p filez filez < config/db/schema.sql
 ```
 
 `schema.sql` crée directement la structure finale (InnoDB, utf8mb4,
-tables ordonnées pour satisfaire les clés étrangères) et positionne
-`db_version` à 2.1.0-5. Ne pas utiliser `filez-2.1.0-5.sql` sur une base
-vide : ce script ne contient que des `ALTER TABLE`.
+`fz_file.id` DECIMAL(39,0), tables ordonnées pour satisfaire les clés
+étrangères) et positionne `db_version` à 2.1.0-6. Ne pas utiliser les
+scripts `filez-2.1.0-*.sql` sur une base vide : ils ne contiennent que
+des `ALTER TABLE`.
 
 ## 4. Mots de passe
 
@@ -173,12 +183,14 @@ Deux parades, à appliquer ensemble :
    boguée : à revérifier après `apt upgrade`.
 
 2. Parade (code FileZ) — Fz_UploadMonitor_ProgressUpload::getProgress()
-   borne désormais « current » à « total » (la barre reste à 100 % au-delà
-   de 2 Gio au lieu d'afficher un pourcentage aberrant) et renvoie un
-   champ « done » — que le code JavaScript attend déjà (data.done == 1)
-   pour arrêter le sondage — fixé à 1 quand le versement est complet.
-   Avec le correctif serveur en place, le clamp ne se déclenche plus et
-   la barre reste exacte de bout en bout.
+   borne désormais « current » à « total » : dès que le compteur déborde,
+   la valeur clampée atteint « total » et le champ « done » passe à 1,
+   ce qui arrête le sondage. La barre se fige alors à la dernière valeur
+   exacte affichée — environ 2 Gio rapportés à la taille totale du
+   versement (≈ 73 % pour un fichier de 2,8 Go) — au lieu d'afficher un
+   pourcentage aberrant, puis l'aire de progression disparaît à la fin
+   normale du versement. Avec le correctif serveur en place, le clamp ne
+   se déclenche plus et la barre reste exacte de bout en bout.
 
 ## 8. Problèmes connus non traités (code mort préexistant)
 
