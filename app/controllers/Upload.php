@@ -217,6 +217,8 @@ class App_Controller_Upload extends Fz_Controller {
      */
     private function checkVirus($file) {
        $cmd = fz_config_get('app','antivirus');
+       if (trim ($cmd) === '') // antivirus disabled
+           return 0;
        $command = $cmd." ".$file;
        fz_log($command);
 
